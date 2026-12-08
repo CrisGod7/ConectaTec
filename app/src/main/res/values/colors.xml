@@ -34,6 +34,10 @@
     <color name="colorSuccess">#2E7D32</color>
     <color name="colorWarning">#B45309</color>
 
+    <!-- Fondos tenues para avisos de error y de espera (contraste del texto ≥ 4.5:1) -->
+    <color name="colorErrorFondo">#FDECEA</color>
+    <color name="colorWarningFondo">#FCEBD9</color>
+
     <!-- Chips de estado (UX-B5, iguales en ambos temas) -->
     <color name="colorEstadoCompletada">#2E7D32</color>
     <color name="colorEstadoVencida">#C62828</color>

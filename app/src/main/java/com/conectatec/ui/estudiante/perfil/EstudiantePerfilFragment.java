@@ -14,6 +14,7 @@ import androidx.navigation.Navigation;
 import com.conectatec.R;
 import com.conectatec.databinding.FragmentEstudiantePerfilBinding;
 import com.conectatec.ui.auth.LoginActivity;
+import com.conectatec.ui.common.Sesion;
 import com.conectatec.ui.common.EntradaAnimator;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -57,12 +58,7 @@ public class EstudiantePerfilFragment extends Fragment {
     }
 
     private void cerrarSesion() {
-        // TODO: llamar a SessionService.cerrarSesion()
-        Intent intent = new Intent(requireActivity(), LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        requireActivity().overridePendingTransition(
-                android.R.anim.fade_in, android.R.anim.fade_out);
+        Sesion.cerrar(requireActivity());
     }
 
     @Override

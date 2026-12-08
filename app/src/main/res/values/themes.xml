@@ -46,14 +46,15 @@
         <item name="snackbarTextViewStyle">@style/Widget.ConectaTec.Snackbar.Texto</item>
         <item name="snackbarButtonStyle">@style/Widget.ConectaTec.Snackbar.Accion</item>
         <item name="colorControlHighlight">@color/pulsacion</item>
+        <!-- Sin tinte azul por elevación: las superficies usan sus colores exactos (UX-B10) -->
+        <item name="elevationOverlayEnabled">false</item>
     </style>
 
     <style name="Theme.TecConnect" parent="Base.Theme.ConectaTec" />
 
     <!-- Splash sin parpadeo blanco -->
     <style name="Theme.TecConnect.Splash" parent="Theme.TecConnect">
-        <item name="android:windowBackground">@color/colorPrimary</item>
-        <item name="android:statusBarColor">@color/colorPrimary</item>
+        <item name="android:windowBackground">@color/colorBackground</item>
     </style>
 
     <!-- Toolbar -->

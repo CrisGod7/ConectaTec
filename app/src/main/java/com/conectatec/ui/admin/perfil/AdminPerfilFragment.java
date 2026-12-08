@@ -15,6 +15,7 @@ import androidx.navigation.Navigation;
 import com.conectatec.R;
 import com.conectatec.databinding.FragmentAdminPerfilBinding;
 import com.conectatec.ui.auth.LoginActivity;
+import com.conectatec.ui.common.Sesion;
 import com.conectatec.ui.common.EntradaAnimator;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -56,11 +57,7 @@ public class AdminPerfilFragment extends Fragment {
     }
 
     private void cerrarSesion() {
-        // TODO: SessionManager.clearSession()
-        Intent intent = new Intent(requireContext(), LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        requireActivity().overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+        Sesion.cerrar(requireActivity());
     }
 
     @Override

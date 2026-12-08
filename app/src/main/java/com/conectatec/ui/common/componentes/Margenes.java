@@ -19,14 +19,7 @@ public final class Margenes {
     public static void contenedorPantallas(View contenedor) {
         ViewCompat.setOnApplyWindowInsetsListener(contenedor, (v, insets) -> {
             Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            // Antes de Android 11, adjustResize ya encoge la ventana hasta el borde del teclado
-            int abajo;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                abajo = Math.max(barras.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom);
-            } else {
-                abajo = insets.isVisible(WindowInsetsCompat.Type.ime()) ? 0 : barras.bottom;
-            }
-            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), abajo);
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), espacioInferior(insets));
             return new WindowInsetsCompat.Builder(insets)
                     .setInsets(WindowInsetsCompat.Type.systemBars(),
                             Insets.of(barras.left, barras.top, barras.right, 0))
@@ -34,6 +27,27 @@ public final class Margenes {
                     .build();
         });
         ViewCompat.requestApplyInsets(contenedor);
+    }
+
+    // Botones del sistema o teclado; antes de Android 11, adjustResize ya encoge la ventana hasta el teclado
+    private static int espacioInferior(WindowInsetsCompat insets) {
+        int barras = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return Math.max(barras, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom);
+        }
+        return insets.isVisible(WindowInsetsCompat.Type.ime()) ? 0 : barras;
+    }
+
+    // Pantalla completa sin barra de navegación (acceso y registro): barra de estado arriba y sistema o teclado abajo
+    public static void pantallaCompleta(View vista) {
+        final int arriba = vista.getPaddingTop();
+        final int abajo = vista.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(vista, (v, insets) -> {
+            Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(v.getPaddingLeft(), arriba + barras.top, v.getPaddingRight(), abajo + espacioInferior(insets));
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(vista);
     }
 
     // Suma la altura de la barra de estado al relleno superior de la vista
@@ -62,9 +76,7 @@ public final class Margenes {
     public static void sobreBarraSistema(View vista) {
         final int abajo = vista.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(vista, (v, insets) -> {
-            Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars()
-                    | WindowInsetsCompat.Type.ime());
-            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), abajo + barras.bottom);
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), abajo + espacioInferior(insets));
             return insets;
         });
         ViewCompat.requestApplyInsets(vista);

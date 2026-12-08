@@ -28,6 +28,10 @@
     <color name="colorSuccess">#81C784</color>
     <color name="colorWarning">#FFB74D</color>
 
+    <!-- Fondos tenues para avisos de error y de espera -->
+    <color name="colorErrorFondo">#3A2424</color>
+    <color name="colorWarningFondo">#3A2E20</color>
+
     <!-- Chips de rol delineados (UX-B6) -->
     <color name="colorRolAdmin">#CE93D8</color>
     <color name="colorRolDocente">#90CAF9</color>

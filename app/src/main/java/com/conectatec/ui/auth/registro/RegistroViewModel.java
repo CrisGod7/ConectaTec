@@ -30,4 +30,10 @@ public class RegistroViewModel extends ViewModel {
 
     public Uri getFotoUri()            { return fotoUri; }
     public void setFotoUri(Uri uri)    { this.fotoUri = uri; }
+
+    // Motivo real del rechazo de la foto que muestra Registro fallido (UX-C1)
+    private int motivoRechazo;
+
+    public int getMotivoRechazo()            { return motivoRechazo; }
+    public void setMotivoRechazo(int motivo) { this.motivoRechazo = motivo; }
 }

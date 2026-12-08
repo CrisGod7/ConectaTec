@@ -124,4 +124,19 @@
     <string name="cd_filtro">Filtro %1$s</string>
     <string name="cd_mensajes_sin_leer">Mensajes sin leer</string>
 
+    <!-- COM-01 Ajustes: Apariencia y Notificaciones por tipo (UX-B1, UX-E2, UX-E3) -->
+    <string name="ajustes_titulo">Ajustes</string>
+    <string name="ajustes_apariencia">Apariencia</string>
+    <string name="notif_tareas">Tareas nuevas</string>
+    <string name="notif_tareas_desc">Cuando un docente publica una tarea en tus grupos</string>
+    <string name="notif_recordatorios">Recordatorios de entrega</string>
+    <string name="notif_recordatorios_desc">Un aviso 24 h antes de que venza una tarea sin entregar</string>
+    <string name="notif_calificaciones">Calificaciones</string>
+    <string name="notif_calificaciones_desc">Cuando califican una de tus entregas</string>
+    <string name="notif_mensajes">Mensajes</string>
+    <string name="notif_mensajes_desc">Mensajes nuevos en tus chats privados y de grupo</string>
+    <string name="notif_avisos">Avisos del grupo</string>
+    <string name="notif_avisos_desc">Avisos que publica el docente en tus grupos</string>
+    <string name="notif_sonido">Sonido y vibración</string>
+
 </resources>

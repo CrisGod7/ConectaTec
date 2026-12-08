@@ -1,7 +1,7 @@
 # Pendientes del back (rama `mejora-pantallas`)
 
-El front de la propuesta de mejora de pantallas ya está hecho para **Acceso y registro (AUT)** y **Administrativo (ADM)**.
-Docente, Alumno y Ajustes siguen con el diseño anterior. Cada punto donde hay que conectar el servidor está marcado
+El front de la propuesta de mejora de pantallas ya está hecho para **Acceso y registro (AUT)**, **Administrativo (ADM)** y **Ajustes (COM-01)**.
+Docente y Alumno siguen con el diseño anterior. Cada punto donde hay que conectar el servidor está marcado
 en el código con `// TODO: llamar a …`; esta es la lista.
 
 ## Acceso y registro
@@ -28,6 +28,12 @@ servicios, los conteos de las pantallas salen solos.
 | `ui/admin/usuarios/AdminUsuarioDetalleFragment.java` | `UsuariosService.cambiarRol`, `activar`, `desactivar`, `eliminar` |
 | `ui/admin/grupos/AdminGrupoDetalleFragment.java` | `GruposService.activar`, `desactivar`, `eliminar` |
 | `ui/admin/perfil/AdminPerfilFragment.java` | `UsuariosService.miPerfil()` (nombre, correo y foto) |
+
+## Ajustes
+
+| Archivo | Qué conectar |
+|---|---|
+| `ui/common/ajustes/AjustesFragment.java` | `NotificacionesService.guardarPreferencia(tipo, activo)` para Tareas nuevas, Recordatorios, Calificaciones, Mensajes y Avisos del grupo (hoy se guardan solo en el teléfono) |
 
 ## Cómo probar sin servidor
 

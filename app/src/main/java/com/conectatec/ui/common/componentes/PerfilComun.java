@@ -49,12 +49,7 @@ public final class PerfilComun {
             b.divisorNotificaciones.setVisibility(View.VISIBLE);
         }
 
-        int actual = indiceTema(ctx);
-        fila(b.filaTema, R.drawable.ic_tema, ctx.getString(R.string.perfil_tema), ctx.getString(NOMBRES_TEMA[actual]));
-        b.filaTema.ivChevron.setVisibility(View.VISIBLE);
-        b.filaTema.filaAjuste.setOnClickListener(v -> elegirTema(ctx, b));
-
-        configurarAnimaciones(ctx, b.filaAnimaciones);
+        configurarApariencia(b.filaTema, b.filaAnimaciones);
 
         fila(b.filaCerrarSesion, R.drawable.ic_cerrar_sesion, ctx.getString(R.string.dlg_cerrar_sesion_ok), null);
         int error = ContextCompat.getColor(ctx, R.color.colorError);
@@ -69,7 +64,21 @@ public final class PerfilComun {
         }
     }
 
-    private static void fila(ItemAjusteBinding fila, int icono, String titulo, @Nullable String subtitulo) {
+    // Filas Tema y Reducir animaciones; también las usa Ajustes (UX-B1, UX-E3)
+    public static void configurarApariencia(ItemAjusteBinding filaTema, ItemAjusteBinding filaAnimaciones) {
+        Context ctx = filaTema.getRoot().getContext();
+        int actual = indiceTema(ctx);
+        fila(filaTema, R.drawable.ic_tema, ctx.getString(R.string.perfil_tema), ctx.getString(NOMBRES_TEMA[actual]));
+        filaTema.ivChevron.setVisibility(View.VISIBLE);
+        filaTema.filaAjuste.setOnClickListener(v -> elegirTema(ctx, v.getRootView()));
+        configurarAnimaciones(ctx, filaAnimaciones);
+        if (avisoPendiente != null) {
+            Avisos.mostrar(filaTema.getRoot(), avisoPendiente);
+            avisoPendiente = null;
+        }
+    }
+
+    public static void fila(ItemAjusteBinding fila, int icono, String titulo, @Nullable String subtitulo) {
         Context ctx = fila.getRoot().getContext();
         fila.ivIcono.setImageResource(icono);
         fila.ivIcono.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.colorOnSurface)));
@@ -85,7 +94,7 @@ public final class PerfilComun {
     }
 
     // Hoja «Tema» con radio: se aplica al instante, sin botón Confirmar (UX-B1)
-    private static void elegirTema(Context ctx, LayoutPerfilBinding b) {
+    private static void elegirTema(Context ctx, View raiz) {
         int actual = indiceTema(ctx);
         HojaOpciones.mostrar(ctx, ctx.getString(R.string.perfil_tema), Arrays.asList(
                 new HojaOpciones.Opcion(R.drawable.ic_sol, ctx.getString(R.string.tema_claro)),
@@ -93,7 +102,7 @@ public final class PerfilComun {
                 new HojaOpciones.Opcion(R.drawable.ic_celular, ctx.getString(R.string.tema_sistema))), actual, i -> {
             String aviso = ctx.getString(R.string.snack_tema_aplicado, ctx.getString(NOMBRES_TEMA[i]));
             if (i == actual) {
-                Avisos.mostrar(b.getRoot(), aviso);
+                Avisos.mostrar(raiz, aviso);
                 return;
             }
             avisoPendiente = aviso;

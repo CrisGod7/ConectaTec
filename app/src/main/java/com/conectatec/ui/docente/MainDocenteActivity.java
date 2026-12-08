@@ -8,6 +8,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.conectatec.R;
 import com.conectatec.databinding.ActivityMainDocenteBinding;
+import com.conectatec.ui.common.componentes.Margenes;
 import com.conectatec.ui.common.componentes.NavegacionInferior;
 import com.conectatec.ui.common.componentes.NavegacionInferior.Pestana;
 
@@ -29,6 +30,7 @@ public class MainDocenteActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMainDocenteBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        Margenes.contenedorPantallas(binding.navHostDocente);
 
         NavHostFragment navHost = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.navHostDocente);

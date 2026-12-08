@@ -1,5 +1,6 @@
 package com.conectatec.ui.common.componentes;
 
+import android.os.Build;
 import android.view.View;
 
 import androidx.core.graphics.Insets;
@@ -12,6 +13,28 @@ import com.conectatec.R;
 public final class Margenes {
 
     private Margenes() {}
+
+    // Reserva abajo los botones del sistema y el teclado para que ninguna pantalla quede detrás;
+    // las pantallas internas ya no reciben ese espacio, solo el de la barra de estado
+    public static void contenedorPantallas(View contenedor) {
+        ViewCompat.setOnApplyWindowInsetsListener(contenedor, (v, insets) -> {
+            Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            // Antes de Android 11, adjustResize ya encoge la ventana hasta el borde del teclado
+            int abajo;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                abajo = Math.max(barras.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom);
+            } else {
+                abajo = insets.isVisible(WindowInsetsCompat.Type.ime()) ? 0 : barras.bottom;
+            }
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), abajo);
+            return new WindowInsetsCompat.Builder(insets)
+                    .setInsets(WindowInsetsCompat.Type.systemBars(),
+                            Insets.of(barras.left, barras.top, barras.right, 0))
+                    .setInsets(WindowInsetsCompat.Type.ime(), Insets.NONE)
+                    .build();
+        });
+        ViewCompat.requestApplyInsets(contenedor);
+    }
 
     // Suma la altura de la barra de estado al relleno superior de la vista
     public static void bajoBarraEstado(View vista) {

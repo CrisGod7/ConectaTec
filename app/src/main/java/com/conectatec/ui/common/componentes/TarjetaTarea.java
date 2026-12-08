@@ -46,4 +46,10 @@ public final class TarjetaTarea {
         b.tarjetaTarea.setContentDescription(titulo + ", " + nombreTipo + ", " + fecha + ", "
                 + b.chipEstado.getText());
     }
+
+    // Línea opcional bajo el título, por ejemplo grupo y docente en Actividades
+    public static void subtitulo(ItemTareaBinding b, @Nullable CharSequence texto) {
+        b.tvSubtitulo.setText(texto);
+        b.tvSubtitulo.setVisibility(TextUtils.isEmpty(texto) ? View.GONE : View.VISIBLE);
+    }
 }

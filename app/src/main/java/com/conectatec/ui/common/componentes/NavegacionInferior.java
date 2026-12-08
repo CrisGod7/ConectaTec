@@ -5,11 +5,13 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.IdRes;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -75,6 +77,17 @@ public final class NavegacionInferior {
         return n;
     }
 
+    // Cambia de pestaña desde un acceso directo del Inicio, igual que al tocar la barra (UX-A4);
+    // con argumentos la pestaña se abre de nuevo en lugar de restaurar su estado
+    public static void irAPestana(NavController nav, @IdRes int raiz, @Nullable Bundle args) {
+        NavOptions opciones = new NavOptions.Builder()
+                .setLaunchSingleTop(true)
+                .setRestoreState(args == null)
+                .setPopUpTo(nav.getGraph().getStartDestinationId(), false, true)
+                .build();
+        nav.navigate(raiz, args, opciones);
+    }
+
     // Punto de 8 dp en color de error sobre el destino Chat (UX-D6)
     public void mostrarPunto(int indice, boolean visible) {
         destinos[indice].punto.setVisibility(visible ? View.VISIBLE : View.GONE);
@@ -105,6 +118,8 @@ public final class NavegacionInferior {
             int id = destino.getId();
             ocultaPorPantalla = sinBarra.contains(id);
             actualizarVisibilidad();
+            // Una pantalla interna que también cuelga de la pestaña activa la deja resaltada (UX-A3)
+            if (activa >= 0 && perteneceA(activa, id)) return;
             int pestana = pestanaDe(id);
             if (pestana >= 0) seleccionar(pestana);
         });
@@ -124,6 +139,12 @@ public final class NavegacionInferior {
         ViewCompat.requestApplyInsets(raiz);
     }
 
+    private boolean perteneceA(int indice, @IdRes int id) {
+        if (pestanas[indice].raiz == id) return true;
+        for (int interna : pestanas[indice].internas) if (interna == id) return true;
+        return false;
+    }
+
     private int pestanaDe(@IdRes int id) {
         for (int i = 0; i < pestanas.length; i++) {
             if (pestanas[i].raiz == id) return i;
@@ -141,12 +162,9 @@ public final class NavegacionInferior {
             }
             return;
         }
-        NavOptions opciones = new NavOptions.Builder()
-                .setLaunchSingleTop(true)
-                .setRestoreState(true)
-                .setPopUpTo(nav.getGraph().getStartDestinationId(), false, true)
-                .build();
-        nav.navigate(raiz, null, opciones);
+        // Se marca antes de navegar porque la pestaña puede restaurarse en una pantalla interna compartida
+        seleccionar(indice);
+        irAPestana(nav, raiz, null);
     }
 
     private void seleccionar(int indice) {

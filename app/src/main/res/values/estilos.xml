@@ -119,6 +119,13 @@
         <item name="android:textAppearance">@style/TextAppearance.ConectaTec.Boton</item>
     </style>
 
+    <!-- Secundario en color de error: Desactivar cuenta o grupo -->
+    <style name="Widget.ConectaTec.Boton.SecundarioError" parent="Widget.ConectaTec.Boton.Secundario">
+        <item name="strokeColor">@color/colorError</item>
+        <item name="android:textColor">@color/colorError</item>
+        <item name="iconTint">@color/colorError</item>
+    </style>
+
     <style name="Widget.ConectaTec.Boton.Texto" parent="Widget.Material3.Button.TextButton">
         <item name="android:minHeight">@dimen/area_tactil</item>
         <item name="android:insetTop">0dp</item>

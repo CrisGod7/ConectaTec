@@ -36,7 +36,8 @@ public class MainAdminActivity extends AppCompatActivity {
         NavegacionInferior.configurar(binding.navInferior, navHost.getNavController(), new Pestana[]{
                 new Pestana(R.id.adminDashboardFragment, R.drawable.ic_home, R.string.nav_inicio),
                 new Pestana(R.id.adminUsuariosFragment, R.drawable.ic_users, R.string.nav_usuarios,
-                        R.id.adminUsuarioDetalleFragment),
+                        R.id.adminUsuarioDetalleFragment, R.id.adminGrupoDetalleFragment,
+                        R.id.adminMiembrosGrupoFragment, R.id.adminAlumnoDetalleFragment),
                 new Pestana(R.id.adminGruposFragment, R.drawable.ic_school, R.string.nav_grupos,
                         R.id.adminGrupoDetalleFragment, R.id.adminMiembrosGrupoFragment,
                         R.id.adminAlumnoDetalleFragment),

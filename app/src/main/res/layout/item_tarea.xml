@@ -70,6 +70,18 @@
                 android:textAppearance="@style/TextAppearance.ConectaTec.TituloSeccion"
                 tools:text="Práctica 1: Layouts" />
 
+            <TextView
+                android:id="@+id/tvSubtitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+                android:visibility="gone"
+                tools:text="Ingeniería de Software – 6A · Prof. Carlos Bautista"
+                tools:visibility="visible" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

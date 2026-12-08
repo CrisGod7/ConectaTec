@@ -16,7 +16,7 @@
     android:paddingBottom="8dp">
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnVolver"
+        android:id="@+id/btnVolverEncabezado"
         style="@style/Widget.ConectaTec.BotonIcono"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -33,7 +33,7 @@
         android:orientation="vertical">
 
         <TextView
-            android:id="@+id/tvTitulo"
+            android:id="@+id/tvTituloEncabezado"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:accessibilityHeading="true"
@@ -42,7 +42,7 @@
             tools:text="Inicio" />
 
         <TextView
-            android:id="@+id/tvSubtitulo"
+            android:id="@+id/tvSubtituloEncabezado"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
@@ -55,7 +55,7 @@
     </LinearLayout>
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnAccion"
+        android:id="@+id/btnAccionEncabezado"
         style="@style/Widget.ConectaTec.BotonIcono"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -64,7 +64,7 @@
         app:icon="@drawable/ic_mas_opciones" />
 
     <TextView
-        android:id="@+id/tvAvatar"
+        android:id="@+id/tvAvatarEncabezado"
         style="@style/Widget.ConectaTec.Avatar"
         android:layout_marginStart="12dp"
         android:visibility="gone"

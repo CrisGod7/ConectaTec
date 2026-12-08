@@ -34,6 +34,13 @@ Sistema de diseño de la propuesta de mejora de pantallas (dic-2026), basado en 
 | Archivo adjunto 56 dp | `item_archivo` | — |
 | Tarjeta de indicador 96 dp | `item_indicador` | — |
 | Estado vacío / error | `layout_empty_state` | `EstadoVacio.mostrar(...)`, `errorRed`, `sinResultados` |
+| Fila etiqueta–valor en tarjeta | `item_dato` | `FilasDatos.agregar(...)` |
+| Cifra pequeña / con etiqueta | `item_mini_dato`, `item_cifra` | — |
+| Gráficas de dona en carrusel | `item_grafica_dona` | `DonaGrafica.carrusel(...)` |
+| Perfil de cualquier rol | `layout_perfil` | `PerfilComun.configurar(...)` |
+| Botón con estado Enviando | `layout_boton_carga` | `BotonCarga` |
+| Desactivar / Activar | — | `BotonActivar.pintar(...)` |
+| Lista sin adaptador propio | — | `AdaptadorSimple<T, Binding>` |
 | Hoja inferior | — | `HojaOpciones.mostrar(...)` |
 | Confirmaciones | — | `Dialogos.confirmar(...)`, `descartarCambios`, `cerrarSesion` |
 | Snackbar | — | `Avisos.mostrar(...)` (se ancla sobre la barra) |
@@ -77,7 +84,13 @@ Sistema de diseño de la propuesta de mejora de pantallas (dic-2026), basado en 
 ### 10. Animaciones
 - Cero archivos nuevos en `res/anim/`. Respetar `ThemePreferenceManager.animacionesReducidas(ctx)` (UX-E3).
 
+### 11. Ids únicos frente a los `<include>`
+- Un id de la pantalla no puede repetirse dentro de un layout que incluye (p. ej. `tvAvatar` junto a
+  `layout_encabezado`): ViewBinding toma el primero que encuentra y la pantalla falla sin error de compilación.
+  Revisar con `py Documents\ConectaTec-mejoras\revisar_ids.py app\src\main\res\layout`.
+
 ## Checklist antes de cerrar un archivo
+- [ ] `revisar_ids.py` → «Sin choques»
 - [ ] `grep "#[0-9A-Fa-f]\{6\}" archivo.xml` → vacío
 - [ ] Encabezado vía `layout_encabezado`, sin «ConectaTec» ni `paddingTop="48dp"`
 - [ ] Chips de estado/rol con `Widget.ConectaTec.ChipEstado` / `ChipRol`

@@ -73,9 +73,8 @@ public class DocenteDashboardFragment extends Fragment {
                 v -> NavegacionInferior.irAPestana(nav, R.id.docenteGruposFragment, null));
         Indicadores.numero(binding.indAlumnos, R.drawable.ic_users, r.alumnosTotales, R.string.doc_ind_alumnos,
                 v -> NavegacionInferior.irAPestana(nav, R.id.docenteGruposFragment, null));
-        // TODO: abrir la lista de entregas sin calificar de todos los grupos cuando exista en el servidor
         Indicadores.numero(binding.indPorCalificar, R.drawable.ic_calificar, r.porCalificar, R.string.doc_ind_por_calificar,
-                v -> NavegacionInferior.irAPestana(nav, R.id.docenteTareasFragment, null));
+                v -> nav.navigate(R.id.action_dashboard_to_por_calificar));
 
         int[] t = r.tareasPorTipo, e = r.entregasPorEstado, c = r.calificacionesPorRango;
         DonaGrafica.carrusel(binding.carruselGraficas, binding.puntosCarrusel, Arrays.asList(

@@ -2,6 +2,8 @@ package com.conectatec.data.repository;
 
 import com.conectatec.data.model.Bloque;
 import com.conectatec.data.model.Entrega;
+import com.conectatec.data.model.EntregaPendiente;
+import com.conectatec.data.model.Grupo;
 import com.conectatec.data.model.Miembro;
 import com.conectatec.data.model.Tarea;
 
@@ -95,6 +97,20 @@ public class TareasRepositoryImpl implements TareasRepository {
         Tarea t = buscarPorId(tareaId);
         if (t == null) throw new Exception("Tarea no encontrada");
         return t;
+    }
+
+    @Override
+    public List<EntregaPendiente> getPorCalificar() throws Exception {
+        Thread.sleep(300);
+        List<EntregaPendiente> lista = new ArrayList<>();
+        for (Tarea t : DATASET) {
+            String grupo = "";
+            for (Grupo g : GruposRepositoryImpl.todos()) if (g.id == t.grupoId) grupo = g.nombre;
+            for (Entrega e : entregasDe(t)) {
+                if (e.estado == Entrega.ESTADO_ENTREGADA) lista.add(new EntregaPendiente(e, t, grupo));
+            }
+        }
+        return lista;
     }
 
     public static Tarea buscarPorId(int id) {

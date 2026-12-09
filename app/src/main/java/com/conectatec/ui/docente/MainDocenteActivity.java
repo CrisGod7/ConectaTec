@@ -37,7 +37,8 @@ public class MainDocenteActivity extends AppCompatActivity {
         if (navHost == null) return;
 
         navegacion = NavegacionInferior.configurar(binding.navInferior, navHost.getNavController(), new Pestana[]{
-                new Pestana(R.id.docenteDashboardFragment, R.drawable.ic_home, R.string.nav_inicio),
+                new Pestana(R.id.docenteDashboardFragment, R.drawable.ic_home, R.string.nav_inicio,
+                        R.id.docentePorCalificarFragment),
                 new Pestana(R.id.docenteGruposFragment, R.drawable.ic_school, R.string.nav_grupos,
                         R.id.docenteCrearGrupoFragment, R.id.docenteGrupoDetalleFragment,
                         R.id.docenteQrGrupoFragment, R.id.docenteMiembrosGrupoFragment,

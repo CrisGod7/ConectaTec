@@ -51,7 +51,7 @@ Acciones que todavía no tienen método en los repositorios:
 | `ui/docente/chat/DocenteConversacionFragment.java` | `ChatService.enviar(salaId, texto, adjunto)` y mensajes en tiempo real |
 | `ui/docente/grupos/DocenteMiembrosGrupoFragment.java` y `DocenteAlumnoPerfilFragment.java` | `ChatService.abrirPrivado(alumnoId)` para la sala privada |
 | `ui/docente/MainDocenteActivity.java` | Mensajes sin leer para el punto de la barra |
-| `ui/docente/dashboard/DocenteDashboardFragment.java` | Lista de entregas por calificar de todos los grupos (la tarjeta hoy abre Tareas) |
+| `ui/docente/tareas/DocentePorCalificarFragment.java` | `TareasRepository.getPorCalificar()`: entregas sin calificar de todos los grupos del docente (la abre la tarjeta «Por calificar» del Inicio) |
 
 ## Alumno
 

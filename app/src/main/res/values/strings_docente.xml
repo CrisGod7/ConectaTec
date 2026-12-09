@@ -53,6 +53,14 @@
 
     <!-- DOC-08 a DOC-11 Tareas y bloques -->
     <string name="doc_tareas_subtitulo">Elige un grupo para ver sus bloques</string>
+    <string name="doc_por_calificar_titulo">Por calificar</string>
+    <plurals name="plural_entregas_por_calificar">
+        <item quantity="one">%1$d entrega sin calificar</item>
+        <item quantity="other">%1$d entregas sin calificar</item>
+    </plurals>
+    <string name="doc_tarea_grupo">%1$s · %2$s</string>
+    <string name="vacio_por_calificar">No tienes entregas por calificar</string>
+    <string name="vacio_por_calificar_detalle">Cuando un alumno entregue una tarea aparecerá aquí.</string>
     <string name="doc_n_por_calificar">%1$d por calificar</string>
     <string name="doc_sin_pendientes">Sin pendientes</string>
     <string name="doc_bloques">Bloques</string>

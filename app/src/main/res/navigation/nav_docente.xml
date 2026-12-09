@@ -18,6 +18,26 @@
             app:exitAnim="@anim/slide_out_left"
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_dashboard_to_por_calificar"
+            app:destination="@id/docentePorCalificarFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/docentePorCalificarFragment"
+        android:name="com.conectatec.ui.docente.tareas.DocentePorCalificarFragment"
+        android:label="@string/doc_por_calificar_titulo">
+        <action
+            android:id="@+id/action_por_calificar_to_calificar"
+            app:destination="@id/docenteCalificarEntregaFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
 
     <!-- 1 · Grupos -->

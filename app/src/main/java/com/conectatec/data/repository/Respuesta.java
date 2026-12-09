@@ -8,11 +8,11 @@ import retrofit2.Call;
 import retrofit2.Response;
 
 /** Ejecuta una llamada y convierte el error del servidor en excepción. Llamar fuera del hilo principal. */
-final class Respuesta {
+public final class Respuesta {
 
     private Respuesta() {}
 
-    static <T> T de(Call<T> llamada) throws IOException, CuentaRepository.ErrorServidor {
+    public static <T> T de(Call<T> llamada) throws IOException, CuentaRepository.ErrorServidor {
         Response<T> r = llamada.execute();
         if (r.isSuccessful()) return r.body();
         String mensaje = "Error " + r.code();

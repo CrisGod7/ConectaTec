@@ -1,5 +1,6 @@
 package com.conectatec.ui.admin.usuarios;
 
+import com.conectatec.ui.admin.AdminDatos;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -76,22 +77,24 @@ public class AdminUsuarioDetalleFragment extends Fragment {
 
         binding.btnCambiarRol.setText(usuario.rol.equals("PENDIENTE") ? R.string.adm_asignar_rol : R.string.adm_cambiar_rol);
         binding.btnCambiarRol.setOnClickListener(v -> AsignarRolBottomSheet.mostrar(requireContext(), usuario, rol -> {
-            // TODO: llamar a UsuariosService.cambiarRol(usuario.id, rol)
-            usuario.rol = rol;
-            binding.btnCambiarRol.setText(R.string.adm_cambiar_rol);
-            pintarEstado();
-            Avisos.mostrar(binding.getRoot(), getString(R.string.adm_rol_cambiado,
-                    AsignarRolBottomSheet.nombreRol(requireContext(), rol)));
+            com.conectatec.ui.common.Envio.enviar(this, null, () -> AdminDatos.cambiarRol(requireContext(), usuario.id, rol), () -> {
+                usuario.rol = rol;
+                binding.btnCambiarRol.setText(R.string.adm_cambiar_rol);
+                pintarEstado();
+                Avisos.mostrar(binding.getRoot(), getString(R.string.adm_rol_cambiado,
+                        AsignarRolBottomSheet.nombreRol(requireContext(), rol)));
+            });
         }));
         binding.btnDesactivar.setOnClickListener(v -> alternarCuenta());
         binding.btnEliminar.setOnClickListener(v -> Dialogos.confirmar(requireContext(),
                 getString(R.string.dlg_eliminar_usuario_titulo, usuario.nombre),
                 getString(R.string.dlg_eliminar_usuario_texto), getString(R.string.dlg_eliminar_ok), true, () -> {
-                    // TODO: llamar a UsuariosService.eliminar(usuario.id)
-                    DatosPruebaAdmin.USUARIOS.remove(usuario);
-                    Avisos.mostrar(requireActivity().findViewById(android.R.id.content),
-                            getString(R.string.adm_usuario_eliminado));
-                    Navigation.findNavController(requireView()).navigateUp();
+                    com.conectatec.ui.common.Envio.enviar(this, null, () -> AdminDatos.eliminarUsuario(requireContext(), usuario.id), () -> {
+                        DatosPruebaAdmin.USUARIOS.remove(usuario);
+                        Avisos.mostrar(requireActivity().findViewById(android.R.id.content),
+                                getString(R.string.adm_usuario_eliminado));
+                        Navigation.findNavController(requireView()).navigateUp();
+                    });
                 }));
         pintarEstado();
     }
@@ -124,18 +127,20 @@ public class AdminUsuarioDetalleFragment extends Fragment {
     // Desactivar pide confirmación; activar solo muestra el Snackbar (UX-A7)
     private void alternarCuenta() {
         if (!usuario.activo) {
-            // TODO: llamar a UsuariosService.activar(usuario.id)
-            usuario.activo = true;
-            pintarEstado();
-            Avisos.mostrar(binding.getRoot(), getString(R.string.adm_cuenta_activada));
+            com.conectatec.ui.common.Envio.enviar(this, null, () -> AdminDatos.activarUsuario(requireContext(), usuario.id, true), () -> {
+                usuario.activo = true;
+                pintarEstado();
+                Avisos.mostrar(binding.getRoot(), getString(R.string.adm_cuenta_activada));
+            });
             return;
         }
         Dialogos.confirmar(requireContext(), getString(R.string.dlg_desactivar_cuenta_titulo, usuario.nombre),
                 getString(R.string.dlg_desactivar_cuenta_texto), getString(R.string.dlg_desactivar_ok), true, () -> {
-                    // TODO: llamar a UsuariosService.desactivar(usuario.id)
-                    usuario.activo = false;
-                    pintarEstado();
-                    Avisos.mostrar(binding.getRoot(), getString(R.string.adm_cuenta_desactivada));
+                    com.conectatec.ui.common.Envio.enviar(this, null, () -> AdminDatos.activarUsuario(requireContext(), usuario.id, false), () -> {
+                        usuario.activo = false;
+                        pintarEstado();
+                        Avisos.mostrar(binding.getRoot(), getString(R.string.adm_cuenta_desactivada));
+                    });
                 });
     }
 

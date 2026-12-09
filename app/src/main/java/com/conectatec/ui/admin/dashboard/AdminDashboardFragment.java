@@ -1,5 +1,6 @@
 package com.conectatec.ui.admin.dashboard;
 
+import com.conectatec.ui.admin.AdminDatos;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -58,7 +59,13 @@ public class AdminDashboardFragment extends Fragment {
                 v -> NavegacionInferior.irAPestana(nav, R.id.adminPerfilFragment, null));
         Margenes.sobreNavegacion(binding.scrollInicio);
 
-        // TODO: llamar a DashboardRepository.resumenAdmin() para estos conteos
+        if (AdminDatos.cargado) pintar();
+        AdminDatos.refrescar(this, this::pintar);
+    }
+
+    private void pintar() {
+        if (binding == null) return;
+        NavController nav = Navigation.findNavController(requireView());
         int pendientes = DatosPruebaAdmin.contarRol("PENDIENTE");
         Bundle pestanaPendientes = new Bundle();
         pestanaPendientes.putInt(AdminUsuariosFragment.ARG_PESTANA, AdminUsuariosFragment.PESTANA_PENDIENTES);

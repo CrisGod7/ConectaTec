@@ -1,5 +1,6 @@
 package com.conectatec.ui.admin.grupos;
 
+import com.conectatec.ui.admin.AdminDatos;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.os.Bundle;
@@ -99,11 +100,12 @@ public class AdminGrupoDetalleFragment extends Fragment {
         binding.btnEliminar.setOnClickListener(v -> Dialogos.confirmar(requireContext(),
                 getString(R.string.dlg_eliminar_grupo_titulo, grupo.nombre),
                 getString(R.string.dlg_eliminar_grupo_texto), getString(R.string.dlg_eliminar_ok), true, () -> {
-                    // TODO: llamar a GruposService.eliminar(grupo.id)
-                    DatosPruebaAdmin.GRUPOS.remove(grupo);
-                    Avisos.mostrar(requireActivity().findViewById(android.R.id.content),
-                            getString(R.string.adm_grupo_eliminado));
-                    Navigation.findNavController(requireView()).navigateUp();
+                    com.conectatec.ui.common.Envio.enviar(this, null, () -> AdminDatos.eliminarGrupo(requireContext(), grupo.id), () -> {
+                        DatosPruebaAdmin.GRUPOS.remove(grupo);
+                        Avisos.mostrar(requireActivity().findViewById(android.R.id.content),
+                                getString(R.string.adm_grupo_eliminado));
+                        Navigation.findNavController(requireView()).navigateUp();
+                    });
                 }));
         pintarEstado();
     }
@@ -118,18 +120,20 @@ public class AdminGrupoDetalleFragment extends Fragment {
     // Desactivar pide confirmación; activar solo muestra el Snackbar (UX-A7)
     private void alternarGrupo() {
         if (!grupo.activo) {
-            // TODO: llamar a GruposService.activar(grupo.id)
-            grupo.activo = true;
-            pintarEstado();
-            Avisos.mostrar(binding.getRoot(), getString(R.string.adm_grupo_activado));
+            com.conectatec.ui.common.Envio.enviar(this, null, () -> AdminDatos.activarGrupo(requireContext(), grupo.id, true), () -> {
+                grupo.activo = true;
+                pintarEstado();
+                Avisos.mostrar(binding.getRoot(), getString(R.string.adm_grupo_activado));
+            });
             return;
         }
         Dialogos.confirmar(requireContext(), getString(R.string.dlg_desactivar_grupo_titulo, grupo.nombre),
                 getString(R.string.dlg_desactivar_grupo_texto), getString(R.string.dlg_desactivar_ok), true, () -> {
-                    // TODO: llamar a GruposService.desactivar(grupo.id)
-                    grupo.activo = false;
-                    pintarEstado();
-                    Avisos.mostrar(binding.getRoot(), getString(R.string.adm_grupo_desactivado));
+                    com.conectatec.ui.common.Envio.enviar(this, null, () -> AdminDatos.activarGrupo(requireContext(), grupo.id, false), () -> {
+                        grupo.activo = false;
+                        pintarEstado();
+                        Avisos.mostrar(binding.getRoot(), getString(R.string.adm_grupo_desactivado));
+                    });
                 });
     }
 

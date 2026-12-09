@@ -1,5 +1,6 @@
 package com.conectatec.ui.admin.usuarios;
 
+import com.conectatec.ui.admin.AdminDatos;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -89,7 +90,8 @@ public class AdminUsuariosFragment extends Fragment {
         adaptador = new AdaptadorSimple<>(ItemPersonaBinding::inflate, this::enlazar);
         binding.listaUsuarios.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.listaUsuarios.setAdapter(adaptador);
-        mostrar();
+        if (AdminDatos.cargado) mostrar();
+        AdminDatos.refrescar(this, this::mostrar);
     }
 
     private void enlazar(ItemPersonaBinding b, Usuario u, int pos, int total) {
@@ -106,11 +108,12 @@ public class AdminUsuariosFragment extends Fragment {
         if (pendientes) {
             b.btnTexto.setText(R.string.adm_asignar_rol);
             b.btnTexto.setOnClickListener(v -> AsignarRolBottomSheet.mostrar(requireContext(), u, rol -> {
-                // TODO: llamar a UsuariosService.cambiarRol(u.id, rol)
-                u.rol = rol;
-                Avisos.mostrar(binding.getRoot(), getString(R.string.adm_rol_cambiado,
-                        AsignarRolBottomSheet.nombreRol(requireContext(), rol)));
-                mostrar();
+                com.conectatec.ui.common.Envio.enviar(this, null, () -> AdminDatos.cambiarRol(requireContext(), u.id, rol), () -> {
+                    u.rol = rol;
+                    Avisos.mostrar(binding.getRoot(), getString(R.string.adm_rol_cambiado,
+                            AsignarRolBottomSheet.nombreRol(requireContext(), rol)));
+                    mostrar();
+                });
             }));
         } else {
             EstilosChip.rol(b.chipRol, u.rol);

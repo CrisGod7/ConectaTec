@@ -98,77 +98,18 @@ public final class DatosPruebaAdmin {
         public int entregadas() { return calificadas + entregadasSinCalificar; }
     }
 
-    private static final String ISC = "Ing. Sistemas Computacionales";
-    private static final String II = "Ing. Informática";
+    // Se llenan desde el servidor con AdminDatos.refrescar
+    public static final List<Usuario> USUARIOS = new ArrayList<>();
+    public static final List<Grupo> GRUPOS = new ArrayList<>();
+    public static final List<Actividad> ACTIVIDADES = new ArrayList<>();
 
-    public static final List<Usuario> USUARIOS = new ArrayList<>(Arrays.asList(
-            u(1, "Luis Miguel Ramírez", "luis.ramirez", "ADMIN", true, "10/01/2025", "10 ene 2025", "Hoy, 09:02"),
-            u(2, "Carlos Bautista", "carlos.bautista", "DOCENTE", true, "12/03/2025", "12 mar 2025", "Hoy, 08:15"),
-            u(3, "Sofía Torres", "sofia.torres", "DOCENTE", true, "14/03/2025", "14 mar 2025", "Ayer, 18:40"),
-            u(4, "Ana Ramírez", "ana.ramirez", "DOCENTE", true, "20/03/2025", "20 mar 2025", "Hoy, 07:55"),
-            u(5, "Luis Torres", "luis.torres", "DOCENTE", true, "02/04/2025", "2 abr 2025", "Lun, 12:10"),
-            u(6, "Patricia Mendoza", "patricia.mendoza", "DOCENTE", true, "15/04/2025", "15 abr 2025", "Hoy, 10:30"),
-            u(7, "Jorge Salgado", "jorge.salgado", "DOCENTE", false, "30/04/2025", "30 abr 2025", "12 feb, 11:00"),
-            al(8, "María González", "maria.gonzalez", "L19010001", ISC, 6),
-            al(9, "Jorge Hernández", "jorge.hernandez", "L19010002", ISC, 6),
-            al(10, "Ana Laura Méndez", "ana.mendez", "L19010003", ISC, 6),
-            al(11, "Daniela Ortiz", "daniela.ortiz", "L19010005", ISC, 6),
-            al(12, "Samuel Vega", "samuel.vega", "L19010006", ISC, 6),
-            al(13, "Valeria Castro", "valeria.castro", "L20010011", ISC, 4),
-            al(14, "Diego Ruiz", "diego.ruiz", "L20010012", II, 4),
-            al(15, "Fernanda Ríos", "fernanda.rios", "L20010013", II, 4),
-            al(16, "Ricardo Flores", "ricardo.flores", "L21010021", ISC, 2),
-            al(17, "Andrés Morales", "andres.morales", "L21010022", ISC, 2),
-            al(18, "Camila Reyes", "camila.reyes", "L21010023", II, 2),
-            al(19, "Emilio Santos", "emilio.santos", "L20010014", II, 4),
-            al(20, "Regina Ávila", "regina.avila", "L20010015", ISC, 4),
-            al(21, "Mateo Guzmán", "mateo.guzman", "L21010024", ISC, 2),
-            u(22, "Roberto Sánchez", "roberto.sanchez", "PENDIENTE", true, "28/04/2026", "28 abr 2026", "—"),
-            u(23, "Lucía Navarro", "lucia.navarro", "PENDIENTE", true, "27/04/2026", "27 abr 2026", "—"),
-            u(24, "Héctor Campos", "hector.campos", "PENDIENTE", true, "25/04/2026", "25 abr 2026", "—")
-    ));
+    // Rangos 0–59, 60–79, 80–89 y 90–100 de las calificaciones capturadas
+    public static final int[] CALIFICACIONES_POR_RANGO = new int[4];
 
-    public static final List<Grupo> GRUPOS = new ArrayList<>(Arrays.asList(
-            new Grupo(1, "Ingeniería de Software – 6A", "Ingeniería de Software", 2, "TC-9X4P", "01/02/2025", true, 2,
-                    8, 9, 10, 11, 12, 13, 14, 15, 16, 17),
-            new Grupo(2, "Bases de Datos – 4B", "Bases de Datos", 2, "TC-7K2M", "15/01/2025", true, 1,
-                    8, 9, 10, 13, 14, 18, 19, 20),
-            new Grupo(3, "Redes de Computadoras – 5C", "Redes de Computadoras", 3, "TC-3R8Q", "20/01/2025", false, 0,
-                    14, 15, 16, 17, 18, 19, 20, 21),
-            new Grupo(4, "Programación Móvil – 6A", "Programación Móvil", 4, "TC-5M1A", "01/02/2025", true, 3,
-                    8, 10, 11, 12, 16, 21),
-            new Grupo(5, "Cálculo Integral – 2A", "Cálculo Integral", 5, "TC-2C6B", "20/01/2025", true, 1,
-                    16, 17, 18, 21),
-            new Grupo(6, "Sistemas Operativos – 4A", "Sistemas Operativos", 6, "TC-8S3D", "18/01/2025", true, 0,
-                    13, 14, 15, 19, 20)
-    ));
-
-    public static final List<Actividad> ACTIVIDADES = new ArrayList<>(Arrays.asList(
-            new Actividad(1, "Proyecto final de semestre", "PROYECTO", "EN_CURSO", "30/05/2026", 1, "Bloque 4 · Proyecto", "01/03/2026", 5, 3),
-            new Actividad(2, "Parcial 2", "EXAMEN", "COMPLETADA", "15/04/2026", 2, "Bloque 2 · Modelo relacional", "01/04/2026", 8, 0),
-            new Actividad(3, "Práctica de laboratorio 3", "TAREA", "EN_CURSO", "05/05/2026", 3, "Bloque 3 · Enrutamiento", "20/04/2026", 2, 2),
-            new Actividad(4, "Diagrama de casos de uso", "TRABAJO", "VENCIDA", "20/04/2026", 1, "Bloque 2 · Requisitos", "06/04/2026", 6, 1),
-            new Actividad(5, "Práctica 1: Layouts", "TAREA", "EN_CURSO", "10/05/2026", 4, "Bloque 1 · Fundamentos", "28/04/2026", 2, 2),
-            new Actividad(6, "Examen parcial 1", "EXAMEN", "COMPLETADA", "28/02/2026", 4, "Bloque 1 · Fundamentos", "20/02/2026", 6, 0),
-            new Actividad(7, "Ejercicios de integrales", "TAREA", "VENCIDA", "18/04/2026", 5, "Bloque 2 · Integración", "08/04/2026", 2, 1),
-            new Actividad(8, "Reporte de procesos", "TRABAJO", "EN_CURSO", "12/05/2026", 6, "Bloque 3 · Procesos", "30/04/2026", 1, 1)
-    ));
-
-    // Rangos 0–59, 60–79, 80–89 y 90–100 de las calificaciones capturadas (UX-B8)
-    public static final int[] CALIFICACIONES_POR_RANGO = {3, 7, 9, 13};
+    // Entregas de cada alumno en cada grupo, clave «alumnoId:grupoId»: {entregadas, total, calificadas}
+    static final java.util.Map<String, int[]> RESUMENES = new java.util.HashMap<>();
 
     private DatosPruebaAdmin() {}
-
-    private static Usuario u(int id, String nombre, String correo, String rol, boolean activo,
-                             String registro, String registroTexto, String acceso) {
-        return new Usuario(id, nombre, correo + "@tecnm.mx", rol, activo, registro, registroTexto, acceso,
-                !rol.equals("PENDIENTE"), null, null, 0);
-    }
-
-    private static Usuario al(int id, String nombre, String correo, String matricula, String carrera, int semestre) {
-        return new Usuario(id, nombre, correo + "@tecnm.mx", "ESTUDIANTE", true, "20/01/2026", "20 ene 2026",
-                "Hoy, 07:30", true, matricula, carrera, semestre);
-    }
 
     @Nullable
     public static Usuario usuario(int id) {
@@ -243,9 +184,8 @@ public final class DatosPruebaAdmin {
 
     // Resumen del alumno en un grupo: {entregadas, total, calificadas, pendientes}
     public static int[] resumenAlumno(Usuario alumno, Grupo g) {
-        int total = Math.max(tareasDe(g), 1) * 6;
-        int entregadas = total - (alumno.id % 4);
-        int calificadas = entregadas - (alumno.id % 3);
-        return new int[]{entregadas, total, calificadas, total - entregadas};
+        int[] r = RESUMENES.get(alumno.id + ":" + g.id);
+        if (r == null) r = new int[]{0, tareasDe(g), 0};
+        return new int[]{r[0], r[1], r[2], Math.max(r[1] - r[0], 0)};
     }
 }

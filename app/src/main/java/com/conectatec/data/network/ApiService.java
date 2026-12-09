@@ -21,7 +21,9 @@ import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
+import retrofit2.http.PATCH;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Query;
@@ -85,4 +87,10 @@ public interface ApiService {
 
     @POST("api/archivos") Call<Adjunto> subirArchivo(@Query("nombre") String nombre, @Body RequestBody bytes);
     @Streaming @GET("api/archivos/{id}") Call<ResponseBody> bajarArchivo(@Path("id") int id);
+
+    @GET("api/admin/resumen") Call<com.conectatec.ui.admin.AdminDatos.Resumen> resumenAdmin();
+    @PATCH("api/usuarios/{id}") Call<Void> cambiarUsuario(@Path("id") int id, @Body Map<String, Object> body);
+    @DELETE("api/admin/usuarios/{id}") Call<Void> eliminarUsuario(@Path("id") int id);
+    @PATCH("api/admin/grupos/{id}") Call<Void> cambiarGrupo(@Path("id") int id, @Body Map<String, Object> body);
+    @DELETE("api/admin/grupos/{id}") Call<Void> eliminarGrupo(@Path("id") int id);
 }

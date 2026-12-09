@@ -38,6 +38,10 @@ public final class Sesion {
         return EntryPointAccessors.fromApplication(ctx.getApplicationContext(), Acceso.class).sessionManager();
     }
 
+    public static com.conectatec.data.network.ApiService api(Context ctx) {
+        return EntryPointAccessors.fromApplication(ctx.getApplicationContext(), Acceso.class).apiService();
+    }
+
     public static CuentaRepository cuentas(Context ctx) {
         return EntryPointAccessors.fromApplication(ctx.getApplicationContext(), Acceso.class).cuentaRepository();
     }
@@ -79,6 +83,7 @@ public final class Sesion {
             if (jwt != null) cuentas.cerrarSesion(jwt);
         }).start();
         com.conectatec.ui.common.notificaciones.Notificaciones.cancelar(origen);
+        com.conectatec.ui.admin.AdminDatos.limpiar();
         sesion.cerrarSesion();
         Intent intent = new Intent(origen, LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

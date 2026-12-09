@@ -1,5 +1,6 @@
 package com.conectatec.ui.admin.grupos;
 
+import com.conectatec.ui.admin.AdminDatos;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -72,6 +73,8 @@ public class AdminGruposFragment extends Fragment {
         });
         binding.listaGrupos.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.listaGrupos.setAdapter(adaptador);
+        if (AdminDatos.cargado) mostrar();
+        AdminDatos.refrescar(this, this::mostrar);
     }
 
     // Busca por grupo, materia o docente y filtra por estado

@@ -69,7 +69,7 @@ La rama `mejora-pantallas` traía las 49 pantallas de la propuesta de Figma hech
 - El APK entregado es **de depuración**: permite HTTP sin cifrar solo en depuración, no está minimizado ni firmado para una tienda.
 - `lintDebug` reporta **13 errores** y 199 avisos. Son de compatibilidad o estilo y no impiden compilar ni ejecutar: 2 por `android:windowLightNavigationBar` (API 27 con mínimo 24), 1 por la API experimental de CameraX en `EstudianteEscanearQrFragment` y 10 por usar `android:tint` en lugar de `app:tint`.
 - Los repositorios `*Impl` con datos de prueba siguen en el código (el chat del alumno aún usa uno); la app usa los `*Remoto`.
-- La rama de origen trae tres actividades marcadas como launcher.
+- `AndroidManifest.xml` conserva, comentados, los `intent-filter` LAUNCHER de las actividades de Admin y Docente de la fase de pruebas (con un `TODO` para quitarlos). El único launcher activo es `SplashActivity`.
 
 ## Seguridad y secretos
 

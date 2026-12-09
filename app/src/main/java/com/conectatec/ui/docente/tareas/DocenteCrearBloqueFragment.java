@@ -13,6 +13,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.conectatec.R;
 import com.conectatec.databinding.FragmentDocenteCrearBloqueBinding;
 import com.conectatec.ui.common.componentes.Avisos;
+import com.conectatec.ui.common.Envio;
 import com.conectatec.ui.common.componentes.Formulario;
 import com.conectatec.ui.common.componentes.Margenes;
 import com.conectatec.ui.common.componentes.TextoCambiado;
@@ -22,6 +23,8 @@ import dagger.hilt.android.AndroidEntryPoint;
 // DOC-10 Nuevo bloque: el número se asigna en orden y la vista previa sigue al nombre (UX-B12, UX-F4, UX-A7).
 @AndroidEntryPoint
 public class DocenteCrearBloqueFragment extends Fragment {
+
+    @javax.inject.Inject com.conectatec.data.repository.TareasRepository repositorio;
 
     private FragmentDocenteCrearBloqueBinding binding;
     private int numero;
@@ -57,9 +60,12 @@ public class DocenteCrearBloqueFragment extends Fragment {
                 binding.tilNombre.setError(getString(R.string.doc_error_nombre_bloque));
                 return;
             }
-            // TODO: llamar a TareasService.crearBloque(grupoId, numero, nombre)
-            Avisos.mostrar(requireActivity().findViewById(android.R.id.content), getString(R.string.doc_bloque_creado));
-            NavHostFragment.findNavController(this).popBackStack();
+            String nombreBloque = nombre();
+            Envio.enviar(this, binding.btnCrear,
+                    () -> repositorio.crearBloque(grupoId, nombreBloque), () -> {
+                Avisos.mostrar(requireActivity().findViewById(android.R.id.content), getString(R.string.doc_bloque_creado));
+                NavHostFragment.findNavController(this).popBackStack();
+            });
         });
     }
 

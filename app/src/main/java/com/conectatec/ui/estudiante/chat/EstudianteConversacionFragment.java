@@ -45,11 +45,13 @@ public class EstudianteConversacionFragment extends Fragment {
 
     // En el chat se adjunta un archivo por mensaje: JPG, PNG, PDF o DOCX de hasta 10 MB (UX-C3)
     private static final List<String> FORMATOS = Arrays.asList("jpg", "jpeg", "png", "pdf", "docx");
-    private static final long PESO_MAXIMO = 10L * 1024 * 1024;
+    private static final long PESO_MAXIMO = 4L * 1024 * 1024;
 
-    @Inject EstudianteRepository repositorio;
+    @Inject com.conectatec.data.repository.ChatRepository chatRepository;
 
     private FragmentEstudianteConversacionBinding binding;
+    @Inject com.conectatec.data.repository.ArchivosRepository archivosRepo;
+    private com.conectatec.ui.common.ChatEnVivo enVivo;
     private ListaMensajes lista;
 
     private final ActivityResultLauncher<String> elegirArchivo =
@@ -81,8 +83,13 @@ public class EstudianteConversacionFragment extends Fragment {
         manager.setStackFromEnd(true);
         binding.listaMensajes.setLayoutManager(manager);
         binding.listaMensajes.setAdapter(lista);
+        lista.setAlTocarArchivo(a -> com.conectatec.ui.common.Descargas.abrir(this, archivosRepo, a));
+        enVivo = new com.conectatec.ui.common.ChatEnVivo(this, chatRepository, archivosRepo, salaId, lista, () -> {
+            vacio(false);
+            binding.listaMensajes.scrollToPosition(lista.getItemCount() - 1);
+        });
 
-        binding.barra.btnEnviar.setOnClickListener(v -> enviar(Formulario.texto(binding.barra.etMensaje), false));
+        binding.barra.btnEnviar.setOnClickListener(v -> enviar(Formulario.texto(binding.barra.etMensaje)));
         binding.barra.btnAdjuntar.setOnClickListener(v -> elegirArchivo.launch("*/*"));
 
         CargaViewModel<List<Mensaje>> viewModel = new ViewModelProvider(this).get(CargaViewModel.class);
@@ -91,18 +98,16 @@ public class EstudianteConversacionFragment extends Fragment {
             List<Mensaje> mensajes = ((UiState.Success<List<Mensaje>>) s).data;
             lista.setMensajes(mensajes);
             vacio(mensajes.isEmpty());
+            binding.listaMensajes.scrollToPosition(Math.max(lista.getItemCount() - 1, 0));
+            enVivo.iniciar(mensajes);
         });
-        viewModel.cargar(() -> repositorio.getMensajes(salaId));
+        viewModel.cargar(() -> chatRepository.getMensajes(salaId));
     }
 
-    private void enviar(String texto, boolean adjunto) {
+    private void enviar(String texto) {
         if (texto.isEmpty()) return;
-        // TODO: llamar a ChatService.enviar(salaId, texto, adjunto) y recibir los mensajes nuevos en tiempo real
-        String hora = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date());
-        lista.agregar(new Mensaje((int) System.currentTimeMillis(), texto, hora, true, null, null, adjunto));
-        if (!adjunto) binding.barra.etMensaje.setText("");
-        vacio(false);
-        binding.listaMensajes.scrollToPosition(lista.getItemCount() - 1);
+        enVivo.enviar(texto, null);
+        binding.barra.etMensaje.setText("");
     }
 
     private void adjuntar(@Nullable Uri uri) {
@@ -125,7 +130,8 @@ public class EstudianteConversacionFragment extends Fragment {
         } else if (peso > PESO_MAXIMO) {
             Avisos.mostrar(binding.getRoot(), getString(R.string.doc_archivo_pesado));
         } else {
-            enviar(nombre, true);
+            enVivo.enviar(Formulario.texto(binding.barra.etMensaje), uri);
+            binding.barra.etMensaje.setText("");
         }
     }
 

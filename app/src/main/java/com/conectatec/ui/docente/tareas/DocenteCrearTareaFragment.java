@@ -23,6 +23,7 @@ import com.conectatec.databinding.FragmentDocenteCrearTareaBinding;
 import com.conectatec.ui.common.UiState;
 import com.conectatec.ui.common.componentes.ArchivosAdjuntos;
 import com.conectatec.ui.common.componentes.Avisos;
+import com.conectatec.ui.common.Envio;
 import com.conectatec.ui.common.componentes.ChipsFiltro;
 import com.conectatec.ui.common.componentes.Formulario;
 import com.conectatec.ui.common.componentes.Margenes;
@@ -47,6 +48,9 @@ import dagger.hilt.android.AndroidEntryPoint;
 // DOC-12 Nueva tarea: «Publicar» se habilita con título y fecha; desde Inicio también se eligen grupo y bloque (UX-A4, UX-B7, UX-F4).
 @AndroidEntryPoint
 public class DocenteCrearTareaFragment extends Fragment {
+
+    @javax.inject.Inject com.conectatec.data.repository.TareasRepository repositorio;
+    @javax.inject.Inject com.conectatec.data.repository.ArchivosRepository archivosRepo;
 
     private static final String[] TIPOS = {Tarea.TIPO_TAREA, Tarea.TIPO_TRABAJO, Tarea.TIPO_EXAMEN, Tarea.TIPO_PROYECTO};
 
@@ -101,6 +105,7 @@ public class DocenteCrearTareaFragment extends Fragment {
         binding.etFecha.setOnClickListener(v -> elegirFecha());
         binding.btnAdjuntar.setOnClickListener(v -> elegirArchivos.launch("*/*"));
         binding.btnPublicar.setOnClickListener(v -> publicar());
+
 
         if (grupoId == 0) configurarSelectores();
         actualizar();
@@ -195,9 +200,21 @@ public class DocenteCrearTareaFragment extends Fragment {
             Avisos.mostrar(binding.getRoot(), getString(R.string.doc_error_grupo));
             return;
         }
-        // TODO: llamar a TareasService.publicar(grupoId, bloqueId, tipo, titulo, descripcion, fechaLimite, adjuntos)
-        Avisos.mostrar(requireActivity().findViewById(android.R.id.content), getString(R.string.doc_tarea_publicada));
-        NavHostFragment.findNavController(this).popBackStack();
+        String tipoElegido = TIPOS[tipo];
+        String tituloTarea = titulo();
+        String descripcion = Formulario.texto(binding.etDescripcion);
+        String vence = new SimpleDateFormat("dd/MM/yyyy", Locale.US).format(fechaLimite.getTime());
+        java.util.List<android.net.Uri> uris = new java.util.ArrayList<>();
+        for (com.conectatec.ui.common.componentes.ArchivosAdjuntos.Archivo a : adjuntos.lista()) uris.add(a.uri);
+        Envio.enviar(this, binding.btnPublicar,
+                () -> {
+                    java.util.List<Integer> ids = new java.util.ArrayList<>();
+                    for (android.net.Uri u : uris) ids.add(archivosRepo.subir(u).id);
+                    repositorio.publicar(grupoId, bloqueId, tipoElegido, tituloTarea, descripcion, vence, ids);
+                }, () -> {
+            Avisos.mostrar(requireActivity().findViewById(android.R.id.content), getString(R.string.doc_tarea_publicada));
+            NavHostFragment.findNavController(this).popBackStack();
+        });
     }
 
     private String titulo() {

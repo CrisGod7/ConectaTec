@@ -14,6 +14,7 @@ import com.conectatec.R;
 import com.conectatec.databinding.FragmentDocenteCrearGrupoBinding;
 import com.conectatec.ui.common.componentes.Avatar;
 import com.conectatec.ui.common.componentes.Avisos;
+import com.conectatec.ui.common.Envio;
 import com.conectatec.ui.common.componentes.Formulario;
 import com.conectatec.ui.common.componentes.Margenes;
 import com.conectatec.ui.common.componentes.TextoCambiado;
@@ -23,6 +24,8 @@ import dagger.hilt.android.AndroidEntryPoint;
 // DOC-03 Nuevo grupo: vista previa en vivo y «Crear grupo» habilitado con nombre y materia (UX-F4, UX-A7).
 @AndroidEntryPoint
 public class DocenteCrearGrupoFragment extends Fragment {
+
+    @javax.inject.Inject com.conectatec.data.repository.GruposRepository repositorio;
 
     private FragmentDocenteCrearGrupoBinding binding;
 
@@ -51,9 +54,14 @@ public class DocenteCrearGrupoFragment extends Fragment {
 
         binding.btnCrear.setOnClickListener(v -> {
             if (!validar()) return;
-            // TODO: llamar a GruposService.crear(nombre, materia, descripcion); el servidor genera el código TC-XXXX
-            Avisos.mostrar(requireActivity().findViewById(android.R.id.content), getString(R.string.doc_grupo_creado));
-            NavHostFragment.findNavController(this).popBackStack();
+            String nombreGrupo = nombre();
+            String materiaGrupo = materia();
+            String descripcion = Formulario.texto(binding.etDescripcion);
+            Envio.enviar(this, binding.btnCrear,
+                    () -> repositorio.crear(nombreGrupo, materiaGrupo, descripcion), () -> {
+                Avisos.mostrar(requireActivity().findViewById(android.R.id.content), getString(R.string.doc_grupo_creado));
+                NavHostFragment.findNavController(this).popBackStack();
+            });
         });
     }
 

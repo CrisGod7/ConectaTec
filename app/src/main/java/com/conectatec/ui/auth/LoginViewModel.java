@@ -7,11 +7,13 @@ import androidx.lifecycle.ViewModel;
 import com.conectatec.data.SessionManager;
 import com.conectatec.data.model.LoginResponse;
 import com.conectatec.data.repository.AuthRepository;
+import com.conectatec.data.repository.CuentaRepository;
 import com.conectatec.ui.common.UiState;
 
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
+import java.io.IOException;
 import javax.inject.Inject;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
@@ -36,17 +38,18 @@ public class LoginViewModel extends ViewModel {
         static ResultadoLogin de(Tipo tipo) { return new ResultadoLogin(tipo, null, 0); }
     }
 
-    private static final long ESPERA_SIMULADA_MS = 1200;
-
     private final AuthRepository authRepository;
     private final SessionManager sessionManager;
+    private CuentaRepository cuentaRepository;
     private final Executor executor;
     private final MutableLiveData<ResultadoLogin> resultado = new MutableLiveData<>();
 
     private final MutableLiveData<UiState<String>> state = new MutableLiveData<>();
 
     @Inject
-    public LoginViewModel(AuthRepository authRepository, SessionManager sessionManager) {
+    public LoginViewModel(AuthRepository authRepository, SessionManager sessionManager,
+                          CuentaRepository cuentaRepository) {
+        this.cuentaRepository = cuentaRepository;
         this.authRepository = authRepository;
         this.sessionManager = sessionManager;
         this.executor       = Executors.newSingleThreadExecutor();
@@ -71,44 +74,19 @@ public class LoginViewModel extends ViewModel {
     public void iniciarSesion(String correo, String contrasena) {
         resultado.setValue(ResultadoLogin.de(ResultadoLogin.Tipo.CARGANDO));
         executor.execute(() -> {
+            ResultadoLogin r;
             try {
-                Thread.sleep(ESPERA_SIMULADA_MS);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-            ResultadoLogin r = simularServidor(correo, contrasena);
-            if (r.tipo == ResultadoLogin.Tipo.EXITO) {
-                sessionManager.guardarSesion("jwt-de-prueba", r.rol, nombreDePrueba(r.rol));
-                sessionManager.guardarCorreo(correo);
+                String rol = cuentaRepository.iniciarSesion(correo, contrasena);
+                r = new ResultadoLogin(ResultadoLogin.Tipo.EXITO, rol, 0);
+            } catch (CuentaRepository.ErrorServidor e) {
+                r = ResultadoLogin.de(e.status == 401 ? ResultadoLogin.Tipo.CREDENCIALES
+                        : e.status == 0 ? ResultadoLogin.Tipo.DESACTIVADA
+                        : ResultadoLogin.Tipo.SERVIDOR);
+            } catch (IOException e) {
+                r = ResultadoLogin.de(ResultadoLogin.Tipo.SIN_CONEXION);
             }
             resultado.postValue(r);
         });
-    }
-
-    // TODO: llamar a AuthService.login(correo, contrasena): 200 → rol; 401 → CREDENCIALES;
-    //  423 → BLOQUEADA con minutos; 403 → DESACTIVADA; sin respuesta en 15 s → SIN_CONEXION; 5xx → SERVIDOR.
-    // Mientras no hay servidor, el rol sale del inicio del correo (admin…, docente…, pendiente…; si no, alumno).
-    private ResultadoLogin simularServidor(String correo, String contrasena) {
-        String c = correo.toLowerCase(java.util.Locale.ROOT);
-        if (contrasena.equals("incorrecta")) return ResultadoLogin.de(ResultadoLogin.Tipo.CREDENCIALES);
-        if (c.startsWith("bloqueada")) return new ResultadoLogin(ResultadoLogin.Tipo.BLOQUEADA, null, 5);
-        if (c.startsWith("desactivada")) return ResultadoLogin.de(ResultadoLogin.Tipo.DESACTIVADA);
-        if (c.startsWith("sinred")) return ResultadoLogin.de(ResultadoLogin.Tipo.SIN_CONEXION);
-        if (c.startsWith("servidor")) return ResultadoLogin.de(ResultadoLogin.Tipo.SERVIDOR);
-        String rol = c.startsWith("admin") ? "ADMIN"
-                : c.startsWith("docente") ? "DOCENTE"
-                : c.startsWith("pendiente") ? "PENDIENTE"
-                : "ESTUDIANTE";
-        return new ResultadoLogin(ResultadoLogin.Tipo.EXITO, rol, 0);
-    }
-
-    // Nombres de las pantallas de Figma, para que los datos de prueba coincidan con la propuesta
-    private static String nombreDePrueba(String rol) {
-        switch (rol) {
-            case "ADMIN":   return "Luis Miguel Ramírez";
-            case "DOCENTE": return "Carlos Bautista";
-            default:        return "Ana López Ruiz";
-        }
     }
 
     /**

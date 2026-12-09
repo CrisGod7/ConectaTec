@@ -16,4 +16,17 @@ public interface TareasRepository {
 
     // Entregas que esperan calificación en todos los grupos del docente (acceso «Por calificar» del Inicio)
     List<EntregaPendiente> getPorCalificar() throws Exception;
+
+    default void crearBloque(int grupoId, String nombre) throws Exception {
+        throw new UnsupportedOperationException();
+    }
+
+    default void publicar(int grupoId, int bloqueId, String tipo, String titulo, String descripcion,
+                          String fechaVence, java.util.List<Integer> archivos) throws Exception {
+        throw new UnsupportedOperationException();
+    }
+
+    default void calificar(int tareaId, int alumnoId, int calificacion, String retroalimentacion) throws Exception {
+        throw new UnsupportedOperationException();
+    }
 }

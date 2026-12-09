@@ -36,6 +36,8 @@ import dagger.hilt.android.AndroidEntryPoint;
 @AndroidEntryPoint
 public class EstudianteTareaDetalleFragment extends Fragment {
 
+    @javax.inject.Inject com.conectatec.data.repository.ArchivosRepository archivosRepo;
+
     @Inject EstudianteRepository repositorio;
 
     private FragmentEstudianteTareaDetalleBinding binding;
@@ -86,9 +88,8 @@ public class EstudianteTareaDetalleFragment extends Fragment {
                 pendiente && dias != null && dias >= 0 && dias <= 3);
 
         binding.tvDescripcion.setText(t.descripcion);
-        binding.contenedorArchivos.removeAllViews();
-        // TODO: llamar a EstudianteRepository para los archivos reales que adjuntó el docente
-        ArchivosAdjuntos.mostrarFijo(binding.contenedorArchivos, "guia_fragments.pdf", "PDF · 1.2 MB", false);
+        ArchivosAdjuntos.mostrarAdjuntos(binding.contenedorArchivos, t.archivos,
+                a -> com.conectatec.ui.common.Descargas.abrir(this, archivosRepo, a));
 
         boolean calificada = t.calificacion != null;
         binding.tarjetaCalificacion.setVisibility(calificada ? View.VISIBLE : View.GONE);

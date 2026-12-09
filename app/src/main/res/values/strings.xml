@@ -33,4 +33,11 @@
     <string name="title_estudiante_tareas">Tareas</string>
     <string name="title_estudiante_chat">Chat</string>
     <string name="title_estudiante_perfil">Mi perfil</string>
+
+    <!-- Registro contra ms-autenticacion -->
+    <string name="aut_campo_nombres">Nombre(s)</string>
+    <string name="aut_campo_apellidos">Apellidos</string>
+    <string name="aut_campo_control">Número de control</string>
+    <string name="aut_error_obligatorio">Este campo es obligatorio</string>
+    <string name="aut_exitoso_alumno">Tu cuenta de alumno ya está activa.</string>
 </resources>

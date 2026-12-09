@@ -35,11 +35,16 @@ public class ListaMensajes extends RecyclerView.Adapter<ListaMensajes.Fila> {
     private final List<Mensaje> mensajes = new ArrayList<>();
     private final boolean grupo;
     private final String separador;
+    private java.util.function.Consumer<com.conectatec.data.model.Adjunto> alTocarArchivo;
 
     // separador: «Hoy», «Ayer» o la fecha del primer mensaje
     public ListaMensajes(boolean grupo, String separador) {
         this.grupo = grupo;
         this.separador = separador;
+    }
+
+    public void setAlTocarArchivo(java.util.function.Consumer<com.conectatec.data.model.Adjunto> alTocar) {
+        this.alTocarArchivo = alTocar;
     }
 
     public void setMensajes(List<Mensaje> nuevos) {
@@ -85,7 +90,10 @@ public class ListaMensajes extends RecyclerView.Adapter<ListaMensajes.Fila> {
 
         int texto = ContextCompat.getColor(ctx, m.esMio ? R.color.colorOnBurbujaEnviada : R.color.colorOnSurface);
         b.tvTexto.setTextColor(texto);
-        b.tvTexto.setText(m.texto);
+        boolean conArchivo = m.archivos != null && !m.archivos.isEmpty();
+        b.tvTexto.setText(conArchivo && "\uD83D\uDCCE".equals(m.texto) ? m.archivos.get(0).nombre : m.texto);
+        b.burbuja.setOnClickListener(conArchivo && alTocarArchivo != null
+                ? v -> alTocarArchivo.accept(m.archivos.get(0)) : null);
         b.tvHora.setTextColor(m.esMio ? texto : ContextCompat.getColor(ctx, R.color.colorOnSurfaceVariant));
         b.tvHora.setText(m.hora);
         b.ivAdjunto.setVisibility(m.tieneAdjunto ? View.VISIBLE : View.GONE);

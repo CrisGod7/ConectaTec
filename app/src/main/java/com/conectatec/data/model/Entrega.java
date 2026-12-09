@@ -15,6 +15,8 @@ public class Entrega {
     public final Integer calificacion;
     // Comentario que el alumno deja al entregar (opcional)
     public String comentario;
+    // Archivos que entregó el alumno
+    public java.util.List<Adjunto> archivos;
 
     public Entrega(int alumnoId, String alumnoNombre, String alumnoIniciales,
                    int estado, String fechaEntrega, Integer calificacion) {

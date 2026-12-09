@@ -31,6 +31,8 @@ import dagger.hilt.android.AndroidEntryPoint;
 @AndroidEntryPoint
 public class DocenteAlumnoPerfilFragment extends Fragment {
 
+    @javax.inject.Inject com.conectatec.data.repository.ChatRepository chatRepository;
+
     private FragmentDocenteAlumnoPerfilBinding binding;
 
     @Nullable
@@ -59,11 +61,13 @@ public class DocenteAlumnoPerfilFragment extends Fragment {
         binding.tvCorreo.setText(a.getString("correo", ""));
         EstilosChip.rol(binding.chipRol, "ESTUDIANTE");
         binding.btnMensaje.setOnClickListener(v -> {
-            // TODO: llamar a ChatService.abrirPrivado(alumnoId) para obtener la sala real
-            Bundle args = new Bundle();
-            args.putInt("salaId", -alumnoId);
-            args.putString("nombreSala", nombre);
-            Navigation.findNavController(v).navigate(R.id.action_perfil_alumno_to_conversacion, args);
+            com.conectatec.data.model.Sala[] sala = new com.conectatec.data.model.Sala[1];
+            com.conectatec.ui.common.Envio.enviar(this, v, () -> sala[0] = chatRepository.abrirPrivado(alumnoId), () -> {
+                Bundle args = new Bundle();
+                args.putInt("salaId", sala[0].id);
+                args.putString("nombreSala", nombre);
+                Navigation.findNavController(v).navigate(R.id.action_perfil_alumno_to_conversacion, args);
+            });
         });
 
         DocenteAlumnoPerfilViewModel viewModel = new ViewModelProvider(this).get(DocenteAlumnoPerfilViewModel.class);

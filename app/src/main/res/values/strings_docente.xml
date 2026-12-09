@@ -99,7 +99,7 @@
     <string name="doc_error_fecha">Elige una fecha y hora posteriores a la actual</string>
     <string name="doc_error_grupo">Elige el grupo y el bloque</string>
     <string name="doc_tarea_publicada">Tarea publicada</string>
-    <string name="doc_archivo_pesado">El archivo supera 10 MB</string>
+    <string name="doc_archivo_pesado">El archivo supera 4 MB</string>
     <string name="doc_archivo_formato">Formato no permitido</string>
     <string name="doc_archivo_maximo">Máximo 5 archivos</string>
 

@@ -37,6 +37,8 @@ import dagger.hilt.android.AndroidEntryPoint;
 @AndroidEntryPoint
 public class DocenteGrupoDetalleFragment extends Fragment {
 
+    @javax.inject.Inject com.conectatec.data.repository.GruposRepository gruposRepository;
+
     private static final int MIEMBROS_VISTA_PREVIA = 3;
 
     private FragmentDocenteGrupoDetalleBinding binding;
@@ -137,8 +139,9 @@ public class DocenteGrupoDetalleFragment extends Fragment {
                 .setNegativeButton(R.string.accion_cancelar, null)
                 .setPositiveButton(R.string.doc_publicar, (d, w) -> {
                     if (campo.etAviso.getText() == null || campo.etAviso.getText().toString().trim().isEmpty()) return;
-                    // TODO: llamar a GruposService.publicarAviso(grupoId, texto)
-                    Avisos.mostrar(binding.getRoot(), getString(R.string.doc_aviso_publicado));
+                    String texto = campo.etAviso.getText().toString().trim();
+                    com.conectatec.ui.common.Envio.enviar(this, null, () -> gruposRepository.publicarAviso(grupoId, texto),
+                            () -> Avisos.mostrar(binding.getRoot(), getString(R.string.doc_aviso_publicado)));
                 })
                 .show();
     }

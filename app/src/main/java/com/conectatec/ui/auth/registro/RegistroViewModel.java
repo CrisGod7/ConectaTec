@@ -15,6 +15,17 @@ public class RegistroViewModel extends ViewModel {
     private String correo;
     private String contrasena;
 
+    private String apellidos;
+    private String numeroControl;
+    private String mensajeError;
+
+    public String getApellidos()                  { return apellidos; }
+    public void setApellidos(String apellidos)    { this.apellidos = apellidos; }
+    public String getNumeroControl()              { return numeroControl; }
+    public void setNumeroControl(String numero)   { this.numeroControl = numero; }
+    public String getMensajeError()               { return mensajeError; }
+    public void setMensajeError(String mensaje)   { this.mensajeError = mensaje; }
+
     // Paso 2 — foto de perfil
     private Uri fotoUri;
 

@@ -45,6 +45,8 @@ public class RegistroFormFragment extends Fragment {
         PasosRegistro.mostrar(binding.pasos, 1);
 
         configurarCampo(binding.etNombreCompleto, binding.tilNombreCompleto, this::nombreValido);
+        configurarCampo(binding.etApellidos, binding.tilApellidos, this::apellidosValidos);
+        configurarCampo(binding.etNumeroControl, binding.tilNumeroControl, this::controlValido);
         configurarCampo(binding.etCorreo, binding.tilCorreo, this::correoValido);
         configurarCampo(binding.etContrasena, binding.tilContrasena, this::contrasenaValida);
         configurarCampo(binding.etConfirmarContrasena, binding.tilConfirmarContrasena, this::confirmacionValida);
@@ -80,14 +82,26 @@ public class RegistroFormFragment extends Fragment {
     // «Siguiente» se habilita cuando los campos obligatorios tienen contenido
     private void actualizarBoton() {
         binding.btnSiguiente.setEnabled(!texto(binding.etNombreCompleto).isEmpty()
+                && !texto(binding.etApellidos).isEmpty()
+                && !texto(binding.etNumeroControl).isEmpty()
                 && !texto(binding.etCorreo).isEmpty()
                 && !texto(binding.etContrasena).isEmpty()
                 && !texto(binding.etConfirmarContrasena).isEmpty());
     }
 
     private boolean nombreValido() {
-        return marcar(binding.tilNombreCompleto, texto(binding.etNombreCompleto).length() >= 3,
+        return marcar(binding.tilNombreCompleto, texto(binding.etNombreCompleto).length() >= 2,
                 R.string.aut_error_nombre);
+    }
+
+    private boolean apellidosValidos() {
+        return marcar(binding.tilApellidos, texto(binding.etApellidos).length() >= 2,
+                R.string.aut_error_obligatorio);
+    }
+
+    private boolean controlValido() {
+        int largo = texto(binding.etNumeroControl).length();
+        return marcar(binding.tilNumeroControl, largo > 0 && largo <= 20, R.string.aut_error_obligatorio);
     }
 
     // TODO: el servidor responde «Usa tu correo institucional» o «Este correo ya está registrado»
@@ -120,9 +134,11 @@ public class RegistroFormFragment extends Fragment {
     }
 
     private void siguiente() {
-        boolean valido = nombreValido() & correoValido() & contrasenaValida() & confirmacionValida();
+        boolean valido = nombreValido() & apellidosValidos() & controlValido() & correoValido() & contrasenaValida() & confirmacionValida();
         if (!valido) return;
         viewModel.setNombre(texto(binding.etNombreCompleto));
+        viewModel.setApellidos(texto(binding.etApellidos));
+        viewModel.setNumeroControl(texto(binding.etNumeroControl));
         viewModel.setCorreo(texto(binding.etCorreo));
         viewModel.setContrasena(texto(binding.etContrasena));
         Navigation.findNavController(requireView()).navigate(R.id.action_form_to_foto);
@@ -130,7 +146,8 @@ public class RegistroFormFragment extends Fragment {
 
     // Con datos escritos pide confirmar antes de salir del registro
     private void salir() {
-        boolean conDatos = !texto(binding.etNombreCompleto).isEmpty() || !texto(binding.etCorreo).isEmpty()
+        boolean conDatos = !texto(binding.etNombreCompleto).isEmpty() || !texto(binding.etApellidos).isEmpty()
+                || !texto(binding.etNumeroControl).isEmpty() || !texto(binding.etCorreo).isEmpty()
                 || !texto(binding.etContrasena).isEmpty() || !texto(binding.etConfirmarContrasena).isEmpty();
         if (conDatos) {
             Dialogos.descartarCambios(requireContext(), () -> requireActivity().finish());

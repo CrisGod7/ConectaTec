@@ -18,6 +18,8 @@ import dagger.hilt.android.AndroidEntryPoint;
 @AndroidEntryPoint
 public class MainEstudianteActivity extends AppCompatActivity {
 
+    @javax.inject.Inject com.conectatec.data.repository.ChatRepository chatRepository;
+
     private static final int INDICE_CHAT = 3;
 
     private ActivityMainEstudianteBinding binding;
@@ -29,6 +31,7 @@ public class MainEstudianteActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMainEstudianteBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        com.conectatec.ui.common.notificaciones.Notificaciones.activar(this);
         Margenes.contenedorPantallas(binding.navHostEstudiante);
 
         NavHostFragment navHost = (NavHostFragment) getSupportFragmentManager()
@@ -48,8 +51,22 @@ public class MainEstudianteActivity extends AppCompatActivity {
                         R.id.ajustesFragment)
         }, R.id.estudianteConversacionFragment, R.id.estudianteEscanearQrFragment);
 
-        // TODO: llamar a ChatRepository para saber si hay mensajes sin leer
-        navegacion.mostrarPunto(INDICE_CHAT, true);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Punto en la pestaña Chat si hay mensajes sin leer
+        new Thread(() -> {
+            try {
+                boolean hay = chatRepository.noLeidos() > 0;
+                runOnUiThread(() -> {
+                    if (navegacion != null) navegacion.mostrarPunto(INDICE_CHAT, hay);
+                });
+            } catch (Exception ignorada) {
+                // Sin conexión: se deja el estado anterior
+            }
+        }).start();
     }
 
     @Override

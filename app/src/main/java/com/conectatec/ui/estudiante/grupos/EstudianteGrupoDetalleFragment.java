@@ -76,6 +76,15 @@ public class EstudianteGrupoDetalleFragment extends Fragment {
         });
         grupoVm.cargar(() -> repositorio.getGrupoDetalle(grupoId));
 
+        CargaViewModel<List<com.conectatec.data.model.AvisoGrupo>> avisosVm =
+                new ViewModelProvider(this).get("avisos", CargaViewModel.class);
+        avisosVm.getEstado().observe(getViewLifecycleOwner(), s -> {
+            if (!(s instanceof UiState.Success)) return;
+            avisosGrupo = ((UiState.Success<List<com.conectatec.data.model.AvisoGrupo>>) s).data;
+            pintarAvisos();
+        });
+        avisosVm.cargar(() -> repositorio.getAvisos(grupoId));
+
         CargaViewModel<List<TareaEstudiante>> tareasVm = new ViewModelProvider(this).get("tareas", CargaViewModel.class);
         tareasVm.getEstado().observe(getViewLifecycleOwner(), s -> {
             if (!(s instanceof UiState.Success)) return;
@@ -91,21 +100,43 @@ public class EstudianteGrupoDetalleFragment extends Fragment {
         tareasVm.cargar(() -> repositorio.getTareasPorGrupo(grupoId));
     }
 
+    private List<com.conectatec.data.model.AvisoGrupo> avisosGrupo;
+    private boolean grupoMostrado;
+    private int filasBase;
+
+    // Los avisos y los datos del grupo llegan por separado y en cualquier orden
+    private void pintarAvisos() {
+        if (binding == null || !grupoMostrado || avisosGrupo == null) return;
+        // Se vuelve a pintar completo: puede llamarse dos veces al volver a la pantalla
+        if (binding.contenedorDatos.getChildCount() > filasBase) {
+            binding.contenedorDatos.removeViews(filasBase, binding.contenedorDatos.getChildCount() - filasBase);
+        }
+        for (int i = 0; i < Math.min(3, avisosGrupo.size()); i++) {
+            FilasDatos.agregar(binding.contenedorDatos, "Aviso · " + avisosGrupo.get(i).fecha, avisosGrupo.get(i).texto);
+        }
+    }
+
     private void mostrarGrupo(GrupoEstudiante g) {
         if (binding == null) return;
         Encabezado.interno(binding.encabezado, g.nombre, getString(R.string.nav_grupos),
                 v -> Navigation.findNavController(v).navigateUp());
         binding.tvMateria.setText(g.materia);
-        binding.contenedorDatos.removeViews(1, binding.contenedorDatos.getChildCount() - 1);
+        if (binding.contenedorDatos.getChildCount() > 1) {
+            binding.contenedorDatos.removeViews(1, binding.contenedorDatos.getChildCount() - 1);
+        }
         FilasDatos.agregar(binding.contenedorDatos, getString(R.string.adm_docente), "Prof. " + g.docente);
         FilasDatos.agregar(binding.contenedorDatos, getString(R.string.est_te_uniste_el), g.fechaUnion);
         FilasDatos.agregar(binding.contenedorDatos, getString(R.string.est_companeros),
                 getString(R.string.est_n_inscritos, g.totalAlumnos));
+        grupoMostrado = true;
+        filasBase = binding.contenedorDatos.getChildCount();
+        pintarAvisos();
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+        grupoMostrado = false;
     }
 }

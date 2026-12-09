@@ -37,6 +37,8 @@ import dagger.hilt.android.AndroidEntryPoint;
 @AndroidEntryPoint
 public class DocenteMiembrosGrupoFragment extends Fragment {
 
+    @javax.inject.Inject com.conectatec.data.repository.ChatRepository chatRepository;
+
     private FragmentDocenteMiembrosGrupoBinding binding;
     private AdaptadorSimple<Miembro, ItemPersonaBinding> adaptador;
     private final List<Miembro> miembros = new ArrayList<>();
@@ -75,11 +77,13 @@ public class DocenteMiembrosGrupoFragment extends Fragment {
             b.btnAccion2.setIconTint(enlace);
             b.btnAccion2.setContentDescription(getString(R.string.doc_cd_mensaje, m.nombre));
             b.btnAccion2.setOnClickListener(v -> {
-                // TODO: llamar a ChatService.abrirPrivado(m.id) para obtener la sala real
-                Bundle args = new Bundle();
-                args.putInt("salaId", -m.id);
-                args.putString("nombreSala", m.nombre);
-                Navigation.findNavController(v).navigate(R.id.action_miembros_to_conversacion, args);
+                com.conectatec.data.model.Sala[] sala = new com.conectatec.data.model.Sala[1];
+                com.conectatec.ui.common.Envio.enviar(this, v, () -> sala[0] = chatRepository.abrirPrivado(m.id), () -> {
+                    Bundle args = new Bundle();
+                    args.putInt("salaId", sala[0].id);
+                    args.putString("nombreSala", m.nombre);
+                    Navigation.findNavController(v).navigate(R.id.action_miembros_to_conversacion, args);
+                });
             });
             b.filaPersona.setOnClickListener(v -> abrirPerfil(m));
         });

@@ -24,7 +24,7 @@ import java.util.Locale;
 public final class ArchivosAdjuntos {
 
     public static final int MAXIMO = 5;
-    private static final long PESO_MAXIMO = 10L * 1024 * 1024;
+    private static final long PESO_MAXIMO = 4L * 1024 * 1024;
     private static final List<String> EXTENSIONES = Arrays.asList("pdf", "docx", "xlsx", "pptx", "jpg", "jpeg", "png", "zip");
 
     public static final class Archivo {
@@ -82,6 +82,22 @@ public final class ArchivosAdjuntos {
         fila.tvDetalleArchivo.setText(detalle);
         fila.btnQuitar.setVisibility(View.GONE);
         contenedor.addView(fila.getRoot());
+    }
+
+    // Archivos que ya están en el servidor; al tocar uno se abre
+    public static void mostrarAdjuntos(LinearLayout contenedor, java.util.List<com.conectatec.data.model.Adjunto> lista,
+                                       java.util.function.Consumer<com.conectatec.data.model.Adjunto> alTocar) {
+        contenedor.removeAllViews();
+        if (lista == null) return;
+        for (com.conectatec.data.model.Adjunto a : lista) {
+            ItemArchivoBinding fila = ItemArchivoBinding.inflate(LayoutInflater.from(contenedor.getContext()), contenedor, false);
+            fila.ivArchivo.setImageResource(a.imagen ? R.drawable.ic_galeria : R.drawable.ic_archivo);
+            fila.tvNombreArchivo.setText(a.nombre);
+            fila.tvDetalleArchivo.setText(detalle(a.extension, a.peso));
+            fila.btnQuitar.setVisibility(View.GONE);
+            fila.getRoot().setOnClickListener(v -> alTocar.accept(a));
+            contenedor.addView(fila.getRoot());
+        }
     }
 
     private void dibujar() {

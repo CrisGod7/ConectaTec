@@ -37,6 +37,7 @@ public class RegistroFallidoFragment extends Fragment {
 
         int motivo = viewModel.getMotivoRechazo();
         binding.tvMotivoError.setText(motivo != 0 ? motivo : R.string.aut_motivo_sin_rostro);
+        if (viewModel.getMensajeError() != null) binding.tvMotivoError.setText(viewModel.getMensajeError());
 
         // Los datos ya se guardaron: intentar de nuevo solo regresa a la foto
         binding.btnIntentarDeNuevo.setOnClickListener(v -> volverAFoto());

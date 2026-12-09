@@ -44,6 +44,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 public class EstudianteEntregarTareaFragment extends Fragment {
 
     @Inject EstudianteRepository repositorio;
+    @Inject com.conectatec.data.repository.ArchivosRepository archivosRepo;
 
     private FragmentEstudianteEntregarTareaBinding binding;
     private ArchivosAdjuntos adjuntos;
@@ -106,9 +107,10 @@ public class EstudianteEntregarTareaFragment extends Fragment {
 
         CargaViewModel<Boolean> envio = new ViewModelProvider(this).get(CargaViewModel.class);
         BotonCarga.configurar(binding.botonConfirmar, getString(R.string.est_confirmar_entrega), v ->
-                // TODO: enviar también los archivos con EstudianteRepository cuando el servidor los reciba
                 envio.recargar(() -> {
-                    repositorio.entregarTarea(tareaId, respuesta());
+                    java.util.List<Integer> ids = new java.util.ArrayList<>();
+                    for (ArchivosAdjuntos.Archivo a : adjuntos.lista()) ids.add(archivosRepo.subir(a.uri).id);
+                    repositorio.entregarTarea(tareaId, respuesta(), ids);
                     return true;
                 }));
         binding.botonConfirmar.btnPrincipal.setIconResource(R.drawable.ic_enviar);

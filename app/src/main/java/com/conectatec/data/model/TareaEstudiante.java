@@ -34,6 +34,9 @@ public class TareaEstudiante {
     public final String retroalimentacion;
     // Instrucciones del docente que se muestran en el detalle
     public String descripcion;
+    // Archivos del docente y archivos que entregó el alumno
+    public java.util.List<Adjunto> archivos;
+    public java.util.List<Adjunto> misArchivos;
 
     public TareaEstudiante(int id, String titulo, String tipo, String estado,
                            int grupoId, String nombreGrupo, String materia, String docente,

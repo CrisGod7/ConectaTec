@@ -7,6 +7,7 @@ import android.content.Intent;
 import androidx.annotation.Nullable;
 
 import com.conectatec.data.SessionManager;
+import com.conectatec.data.repository.CuentaRepository;
 import com.conectatec.ui.admin.MainAdminActivity;
 import com.conectatec.ui.auth.LoginActivity;
 import com.conectatec.ui.auth.WaitingApprovalActivity;
@@ -27,12 +28,18 @@ public final class Sesion {
     @InstallIn(SingletonComponent.class)
     public interface Acceso {
         SessionManager sessionManager();
+        CuentaRepository cuentaRepository();
+        com.conectatec.data.network.ApiService apiService();
     }
 
     private Sesion() {}
 
     public static SessionManager manager(Context ctx) {
         return EntryPointAccessors.fromApplication(ctx.getApplicationContext(), Acceso.class).sessionManager();
+    }
+
+    public static CuentaRepository cuentas(Context ctx) {
+        return EntryPointAccessors.fromApplication(ctx.getApplicationContext(), Acceso.class).cuentaRepository();
     }
 
     // Pantalla de entrada de cada rol; null si el rol no se reconoce
@@ -64,8 +71,15 @@ public final class Sesion {
 
     // Borra la sesión guardada y regresa a Iniciar sesión
     public static void cerrar(Activity origen) {
-        // TODO: llamar a AuthService.logout() para invalidar el token en el servidor
-        manager(origen).cerrarSesion();
+        SessionManager sesion = manager(origen);
+        String jwt = sesion.getJwt();
+        CuentaRepository cuentas = cuentas(origen);
+        // Primero se invalida en el servidor y después se borra lo local
+        new Thread(() -> {
+            if (jwt != null) cuentas.cerrarSesion(jwt);
+        }).start();
+        com.conectatec.ui.common.notificaciones.Notificaciones.cancelar(origen);
+        sesion.cerrarSesion();
         Intent intent = new Intent(origen, LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         origen.startActivity(intent);

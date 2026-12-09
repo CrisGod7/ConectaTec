@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.conectatec.ui.common.Sesion;
 import com.conectatec.R;
 import com.conectatec.databinding.FragmentRegistroExitosoBinding;
 import com.conectatec.ui.auth.RegistroActivity;
@@ -47,16 +48,16 @@ public class RegistroExitosoFragment extends Fragment {
             binding.ivFoto.setImageURI(viewModel.getFotoUri());
             binding.ivFoto.setVisibility(View.VISIBLE);
         }
-        EstilosChip.estado(binding.chipEstado, "PENDIENTE");
-        binding.aviso.tvAviso.setText(R.string.aut_exitoso_siguiente);
+        EstilosChip.estado(binding.chipEstado, "ACTIVO");
+        binding.aviso.tvAviso.setText(R.string.aut_exitoso_alumno);
 
-        binding.btnContinuar.setOnClickListener(v -> ((RegistroActivity) requireActivity()).irAEspera());
+        binding.btnContinuar.setOnClickListener(v -> Sesion.abrirModulo(requireActivity(), "ESTUDIANTE"));
         // La cuenta ya existe: Atrás lleva al mismo destino que Continuar
         requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
                 new OnBackPressedCallback(true) {
                     @Override
                     public void handleOnBackPressed() {
-                        ((RegistroActivity) requireActivity()).irAEspera();
+                        Sesion.abrirModulo(requireActivity(), "ESTUDIANTE");
                     }
                 });
 

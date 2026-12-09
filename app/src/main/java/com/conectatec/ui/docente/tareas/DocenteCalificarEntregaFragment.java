@@ -19,6 +19,7 @@ import com.conectatec.ui.common.UiState;
 import com.conectatec.ui.common.componentes.ArchivosAdjuntos;
 import com.conectatec.ui.common.componentes.Avatar;
 import com.conectatec.ui.common.componentes.Avisos;
+import com.conectatec.ui.common.Envio;
 import com.conectatec.ui.common.componentes.Encabezado;
 import com.conectatec.ui.common.componentes.EstilosChip;
 import com.conectatec.ui.common.componentes.Formulario;
@@ -30,6 +31,9 @@ import dagger.hilt.android.AndroidEntryPoint;
 // DOC-14 Calificar entrega: calificación de 0 a 100 y retroalimentación opcional (UX-F4, UX-C3, UX-A7).
 @AndroidEntryPoint
 public class DocenteCalificarEntregaFragment extends Fragment {
+
+    @javax.inject.Inject com.conectatec.data.repository.TareasRepository repositorio;
+    @javax.inject.Inject com.conectatec.data.repository.ArchivosRepository archivosRepo;
 
     private FragmentDocenteCalificarEntregaBinding binding;
     private String calificacionInicial = "";
@@ -81,10 +85,8 @@ public class DocenteCalificarEntregaFragment extends Fragment {
         binding.tvComentario.setVisibility(TextUtils.isEmpty(e.comentario) ? View.GONE : View.VISIBLE);
         binding.tvComentario.setText(getString(R.string.doc_comentario, e.comentario));
 
-        // TODO: llamar a TareasService.archivosDeEntrega(tareaId, alumnoId) para la lista real
-        binding.contenedorArchivos.removeAllViews();
-        ArchivosAdjuntos.mostrarFijo(binding.contenedorArchivos, "tarea_entregable.pdf", "PDF · 1.2 MB", false);
-        ArchivosAdjuntos.mostrarFijo(binding.contenedorArchivos, "evidencia_practica.jpg", "JPG · 580 KB", true);
+        com.conectatec.ui.common.componentes.ArchivosAdjuntos.mostrarAdjuntos(binding.contenedorArchivos, e.archivos,
+                a -> com.conectatec.ui.common.Descargas.abrir(this, archivosRepo, a));
 
         if (e.calificacion != null) {
             calificacionInicial = String.valueOf(e.calificacion);
@@ -101,9 +103,15 @@ public class DocenteCalificarEntregaFragment extends Fragment {
 
     private void guardar() {
         if (!calificacionValida()) return;
-        // TODO: llamar a TareasService.calificar(tareaId, alumnoId, calificacion, retroalimentacion)
-        Avisos.mostrar(requireActivity().findViewById(android.R.id.content), getString(R.string.doc_calificacion_guardada));
-        NavHostFragment.findNavController(this).popBackStack();
+        int tareaId = requireArguments().getInt("tareaId");
+        int alumnoId = requireArguments().getInt("alumnoId");
+        int nota = Integer.parseInt(Formulario.texto(binding.etCalificacion));
+        String retro = Formulario.texto(binding.etRetro);
+        Envio.enviar(this, binding.btnGuardar,
+                () -> repositorio.calificar(tareaId, alumnoId, nota, retro), () -> {
+            Avisos.mostrar(requireActivity().findViewById(android.R.id.content), getString(R.string.doc_calificacion_guardada));
+            NavHostFragment.findNavController(this).popBackStack();
+        });
     }
 
     @Override

@@ -18,7 +18,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
 import com.conectatec.R;
-import com.conectatec.data.SessionManager;
+import com.conectatec.data.repository.CuentaRepository;
 import com.conectatec.databinding.FragmentRegistroVerificandoBinding;
 import com.conectatec.databinding.ItemPasoVerificacionBinding;
 import com.conectatec.ui.common.Sesion;
@@ -26,7 +26,7 @@ import com.conectatec.ui.common.ThemePreferenceManager;
 import com.conectatec.ui.common.componentes.Avatar;
 import com.conectatec.ui.common.componentes.Margenes;
 
-import java.util.Locale;
+import java.io.IOException;
 
 // AUT-05 Verificando identidad: muestra el avance mientras el servidor crea la cuenta y revisa la foto (UX-C1).
 public class RegistroVerificandoFragment extends Fragment {
@@ -90,33 +90,36 @@ public class RegistroVerificandoFragment extends Fragment {
         escaneo.start();
     }
 
-    // TODO: llamar a AuthService.registrar(nombre, correo, contrasena, foto) y avanzar los pasos con sus respuestas.
-    // Mientras no hay servidor se simula: un correo que empieza con «rechazo» devuelve la foto rechazada.
+    // Crea la cuenta en el servidor. La foto todavía no se envía ni se verifica.
     private void registrar() {
         estado(binding.paso1, Estado.EN_CURSO);
-        handler.postDelayed(() -> {
-            estado(binding.paso1, Estado.HECHO);
-            estado(binding.paso2, Estado.EN_CURSO);
-        }, 900);
-        handler.postDelayed(() -> {
-            estado(binding.paso2, Estado.HECHO);
-            estado(binding.paso3, Estado.EN_CURSO);
-        }, 1800);
-        handler.postDelayed(this::terminar, 3200);
+        CuentaRepository cuentas = Sesion.cuentas(requireContext());
+        viewModel.setMensajeError(null);
+        new Thread(() -> {
+            String error = null;
+            try {
+                cuentas.registrar(viewModel.getNombre(), viewModel.getApellidos(),
+                        viewModel.getNumeroControl(), viewModel.getCorreo(), viewModel.getContrasena());
+            } catch (CuentaRepository.ErrorServidor e) {
+                error = e.getMessage();
+            } catch (IOException e) {
+                error = "Sin conexión con el servidor";
+            }
+            String resultado = error;
+            handler.post(() -> terminar(resultado));
+        }).start();
     }
 
-    private void terminar() {
-        String correo = viewModel.getCorreo() == null ? "" : viewModel.getCorreo();
-        if (correo.toLowerCase(Locale.ROOT).startsWith("rechazo")) {
-            viewModel.setMotivoRechazo(R.string.aut_motivo_sin_rostro);
+    private void terminar(String error) {
+        if (binding == null) return;
+        if (error != null) {
+            viewModel.setMensajeError(error);
             Navigation.findNavController(requireView()).navigate(R.id.action_verificando_to_fallido);
             return;
         }
+        estado(binding.paso1, Estado.HECHO);
+        estado(binding.paso2, Estado.HECHO);
         estado(binding.paso3, Estado.HECHO);
-        // La cuenta queda pendiente: al reabrir la app, el Splash lleva a Esperando aprobación
-        SessionManager sesion = Sesion.manager(requireContext());
-        sesion.guardarSesion("jwt-de-prueba", "PENDIENTE", viewModel.getNombre());
-        sesion.guardarCorreo(correo);
         Navigation.findNavController(requireView()).navigate(R.id.action_verificando_to_exitoso);
     }
 

@@ -48,7 +48,7 @@ public class FotoPerfilRepository {
     /** Copia guardada, o null. Es instantáneo: no usa la red. */
     @Nullable
     public File enCache() {
-        File[] lista = carpeta().listFiles();
+        File[] lista = carpeta().listFiles((dir, nombre) -> nombre.startsWith("foto_"));
         return lista == null || lista.length == 0 ? null : lista[0];
     }
 
@@ -75,7 +75,7 @@ public class FotoPerfilRepository {
                 int n;
                 while ((n = in.read(buffer)) > 0) out.write(buffer, 0, n);
             }
-            limpiarCache();
+            limpiarCache(temporal);
             if (!temporal.renameTo(destino)) throw new IOException("No se pudo guardar la foto");
         }
         sincronizada = true;
@@ -103,9 +103,16 @@ public class FotoPerfilRepository {
 
     /** Al cerrar sesión no debe quedar la foto de la cuenta anterior. */
     public void limpiarCache() {
+        limpiarCache(null);
+    }
+
+    /** Borra la caché salvo un archivo (la descarga en curso, que se renombra después). */
+    private void limpiarCache(@Nullable File conservar) {
         File[] lista = carpeta().listFiles();
-        if (lista != null) for (File f : lista) //noinspection ResultOfMethodCallIgnored
-            f.delete();
+        if (lista != null) for (File f : lista) {
+            if (!f.equals(conservar)) //noinspection ResultOfMethodCallIgnored
+                f.delete();
+        }
     }
 
     public void olvidar() {

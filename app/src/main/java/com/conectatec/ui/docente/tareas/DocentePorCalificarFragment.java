@@ -56,7 +56,7 @@ public class DocentePorCalificarFragment extends Fragment {
 
         AdaptadorSimple<EntregaPendiente, ItemPersonaBinding> adaptador = new AdaptadorSimple<>(
                 ItemPersonaBinding::inflate, (b, p, pos, total) -> {
-            Avatar.aplicar(b.tvAvatar, p.entrega.alumnoNombre);
+            Avatar.aplicar(b.tvAvatar, p.entrega.alumnoNombre, p.entrega.alumnoId);
             b.tvNombre.setText(p.entrega.alumnoNombre);
             b.tvDetalle.setText(getString(R.string.doc_tarea_grupo, p.tarea.titulo, p.nombreGrupo));
             // Todas están entregadas: sin chip, y el detalle en dos líneas para que se lea el grupo

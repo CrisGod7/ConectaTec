@@ -85,7 +85,7 @@ public class AdminGrupoDetalleFragment extends Fragment {
         for (int i = 0; i < Math.min(MIEMBROS_VISTA_PREVIA, alumnos.size()); i++) {
             ItemMiembroBreveBinding fila = ItemMiembroBreveBinding.inflate(getLayoutInflater(),
                     binding.contenedorMiembros, false);
-            Avatar.aplicar(fila.tvAvatar, alumnos.get(i).nombre);
+            Avatar.aplicar(fila.tvAvatar, alumnos.get(i).nombre, alumnos.get(i).id);
             fila.tvNombre.setText(alumnos.get(i).nombre);
             binding.contenedorMiembros.addView(fila.getRoot());
         }

@@ -78,7 +78,7 @@ public class DocenteCalificarEntregaFragment extends Fragment {
         // El nombre del alumno va en el subtítulo junto con la tarea (UX-A3)
         Encabezado.subtitulo(binding.encabezado, TextUtils.isEmpty(tituloTarea) ? e.alumnoNombre
                 : getString(R.string.adm_grupo_docente, e.alumnoNombre, tituloTarea));
-        Avatar.aplicar(binding.tvAvatar, e.alumnoNombre);
+        Avatar.aplicar(binding.tvAvatar, e.alumnoNombre, e.alumnoId);
         binding.tvNombre.setText(e.alumnoNombre);
         binding.tvFecha.setText(getString(R.string.doc_entregada_a_tiempo, e.fechaEntrega));
         EstilosChip.estado(binding.chipEstado, e.estado == Entrega.ESTADO_CALIFICADA ? "CALIFICADA" : "ENTREGADA");

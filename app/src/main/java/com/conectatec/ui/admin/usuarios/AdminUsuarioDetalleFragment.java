@@ -70,7 +70,7 @@ public class AdminUsuarioDetalleFragment extends Fragment {
                         i -> copiarCorreo()));
         Margenes.sobreNavegacion(binding.scrollDetalle);
 
-        Avatar.aplicar(binding.tvAvatar, usuario.nombre);
+        Avatar.aplicar(binding.tvAvatar, usuario.nombre, usuario.id);
         binding.tvNombre.setText(usuario.nombre);
         binding.tvCorreo.setText(usuario.correo);
         llenarInformacion();

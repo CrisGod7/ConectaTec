@@ -115,7 +115,7 @@ public class DocenteGrupoDetalleFragment extends Fragment {
         for (int i = 0; i < Math.min(MIEMBROS_VISTA_PREVIA, miembros.size()); i++) {
             ItemMiembroBreveBinding fila = ItemMiembroBreveBinding.inflate(getLayoutInflater(),
                     binding.contenedorMiembros, false);
-            Avatar.aplicar(fila.tvAvatar, miembros.get(i).nombre);
+            Avatar.aplicar(fila.tvAvatar, miembros.get(i).nombre, miembros.get(i).id);
             fila.tvNombre.setText(miembros.get(i).nombre);
             binding.contenedorMiembros.addView(fila.getRoot());
         }

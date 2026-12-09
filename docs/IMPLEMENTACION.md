@@ -62,7 +62,7 @@ La rama `mejora-pantallas` traía las 49 pantallas de la propuesta de Figma hech
 ### De la verificación de fotos
 - Confirma que hay **un rostro de frente**; **no** reconoce a la persona ni distingue una foto real de una foto de otra pantalla.
 - La foto elegida **durante el registro** no se sube (aún no hay sesión): se cambia desde Perfil al entrar.
-- Solo el dueño ve su foto: ni compañeros ni docentes ni el admin la ven. El admin solo sabe si el usuario tiene una.
+- La foto la ven el dueño, el administrador y quienes comparten grupo con él (docente con sus alumnos y compañeros entre sí). En el chat privado y en el encabezado de Inicio de otras cuentas aún se muestran iniciales.
 - El modelo de ML Kit va dentro del APK (suma peso: ≈72 MB en depuración).
 
 ### De la compilación

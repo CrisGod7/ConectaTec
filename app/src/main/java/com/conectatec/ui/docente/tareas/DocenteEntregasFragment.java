@@ -72,7 +72,7 @@ public class DocenteEntregasFragment extends Fragment {
         });
 
         adaptador = new AdaptadorSimple<>(ItemPersonaBinding::inflate, (b, e, pos, total) -> {
-            Avatar.aplicar(b.tvAvatar, e.alumnoNombre);
+            Avatar.aplicar(b.tvAvatar, e.alumnoNombre, e.alumnoId);
             b.tvNombre.setText(e.alumnoNombre);
             b.divisor.setVisibility(pos == total - 1 ? View.GONE : View.VISIBLE);
             b.chipEstado.setVisibility(View.VISIBLE);

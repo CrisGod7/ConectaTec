@@ -65,7 +65,7 @@ public class AdminMiembrosGrupoFragment extends Fragment {
         Buscador.configurar(binding.buscador, R.string.adm_buscar_alumno, texto -> mostrar());
 
         adaptador = new AdaptadorSimple<>(ItemPersonaBinding::inflate, (b, u, pos, n) -> {
-            Avatar.aplicar(b.tvAvatar, u.nombre);
+            Avatar.aplicar(b.tvAvatar, u.nombre, u.id);
             b.tvNombre.setText(u.nombre);
             b.tvDetalle.setText(getString(R.string.adm_matricula_n, u.matricula));
             b.chipRol.setVisibility(View.VISIBLE);

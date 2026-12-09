@@ -57,7 +57,7 @@ public class AdminAlumnoDetalleFragment extends Fragment {
                 v -> Navigation.findNavController(v).navigateUp());
         Margenes.sobreNavegacion(binding.scrollAlumno);
 
-        Avatar.aplicar(binding.tvAvatar, alumno.nombre);
+        Avatar.aplicar(binding.tvAvatar, alumno.nombre, alumno.id);
         binding.tvNombre.setText(alumno.nombre);
         binding.tvCorreo.setText(alumno.correo);
         EstilosChip.rol(binding.chipRol, alumno.rol);

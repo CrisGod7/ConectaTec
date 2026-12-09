@@ -64,7 +64,7 @@ public class DocenteMiembrosGrupoFragment extends Fragment {
 
         ColorStateList enlace = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.colorLink));
         adaptador = new AdaptadorSimple<>(ItemPersonaBinding::inflate, (b, m, pos, total) -> {
-            Avatar.aplicar(b.tvAvatar, m.nombre);
+            Avatar.aplicar(b.tvAvatar, m.nombre, m.id);
             b.tvNombre.setText(m.nombre);
             b.tvDetalle.setText(getString(R.string.adm_matricula_n, m.matricula));
             b.divisor.setVisibility(pos == total - 1 ? View.GONE : View.VISIBLE);

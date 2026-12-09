@@ -100,7 +100,7 @@ public class AdminUsuariosFragment extends Fragment {
     }
 
     private void enlazar(ItemPersonaBinding b, Usuario u, int pos, int total) {
-        Avatar.aplicar(b.tvAvatar, u.nombre);
+        Avatar.aplicar(b.tvAvatar, u.nombre, u.id);
         b.tvNombre.setText(u.nombre);
         b.divisor.setVisibility(pos == total - 1 ? View.GONE : View.VISIBLE);
         b.getRoot().setAlpha(u.activo ? 1f : 0.6f);

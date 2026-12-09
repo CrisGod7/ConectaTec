@@ -56,7 +56,7 @@ public class DocenteAlumnoPerfilFragment extends Fragment {
         Encabezado.interno(binding.encabezado, nombre, subtitulo, v -> Navigation.findNavController(v).navigateUp());
         Margenes.sobreNavegacion(binding.scrollAlumno);
 
-        Avatar.aplicar(binding.tvAvatar, nombre);
+        Avatar.aplicar(binding.tvAvatar, nombre, alumnoId);
         binding.tvNombre.setText(nombre);
         binding.tvCorreo.setText(a.getString("correo", ""));
         EstilosChip.rol(binding.chipRol, "ESTUDIANTE");

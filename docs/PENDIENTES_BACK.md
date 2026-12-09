@@ -1,3 +1,5 @@
+> **Histórico.** Esta lista era de la fase con datos de prueba. Lo que ya se conectó y lo que falta está en [IMPLEMENTACION.md](IMPLEMENTACION.md).
+
 # Pendientes del back (rama `mejora-pantallas`)
 
 El front de la propuesta de mejora de pantallas ya está hecho para las 49 pantallas: **Acceso y registro (AUT)**, **Administrativo (ADM)**, **Docente (DOC)**, **Alumno (EST)** y **Ajustes (COM-01)**. Cada punto donde hay que conectar el servidor está marcado

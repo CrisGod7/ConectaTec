@@ -41,6 +41,12 @@ Sistema de diseño de la propuesta de mejora de pantallas (dic-2026), basado en 
 | Botón con estado Enviando | `layout_boton_carga` | `BotonCarga` |
 | Desactivar / Activar | — | `BotonActivar.pintar(...)` |
 | Lista sin adaptador propio | — | `AdaptadorSimple<T, Binding>` |
+| Formulario con «¿Descartar cambios?» | — | `Formulario.protegerSalida(...)` |
+| Adjuntos (máx. 5 de 10 MB) | `item_archivo` | `ArchivosAdjuntos` |
+| Vista previa en tarjeta primaria | `layout_vista_previa` | — |
+| Fila de sala de chat | `item_sala_chat` | `FilaSala.enlazar(...)` |
+| Mensajes y barra para escribir | `item_burbuja`, `layout_barra_mensaje` | `ListaMensajes` |
+| Copiar código | — | `Portapapeles.copiar(...)` |
 | Hoja inferior | — | `HojaOpciones.mostrar(...)` |
 | Confirmaciones | — | `Dialogos.confirmar(...)`, `descartarCambios`, `cerrarSesion` |
 | Snackbar | — | `Avisos.mostrar(...)` (se ancla sobre la barra) |

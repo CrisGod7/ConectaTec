@@ -52,7 +52,10 @@ public final class Margenes {
 
     // Suma la altura de la barra de estado al relleno superior de la vista
     public static void bajoBarraEstado(View vista) {
-        final int arriba = vista.getPaddingTop();
+        // El relleno original se guarda la primera vez para no sumar la barra dos veces si se vuelve a llamar
+        Object guardado = vista.getTag(R.id.relleno_original);
+        if (guardado == null) vista.setTag(R.id.relleno_original, vista.getPaddingTop());
+        final int arriba = guardado == null ? vista.getPaddingTop() : (int) guardado;
         ViewCompat.setOnApplyWindowInsetsListener(vista, (v, insets) -> {
             Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(v.getPaddingLeft(), arriba + barras.top, v.getPaddingRight(), v.getPaddingBottom());

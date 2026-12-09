@@ -1,7 +1,7 @@
 # Pendientes del back (rama `mejora-pantallas`)
 
-El front de la propuesta de mejora de pantallas ya está hecho para **Acceso y registro (AUT)**, **Administrativo (ADM)** y **Ajustes (COM-01)**.
-Docente y Alumno siguen con el diseño anterior. Cada punto donde hay que conectar el servidor está marcado
+El front de la propuesta de mejora de pantallas ya está hecho para **Acceso y registro (AUT)**, **Administrativo (ADM)**, **Docente (DOC)** y **Ajustes (COM-01)**.
+Alumno sigue con el diseño anterior. Cada punto donde hay que conectar el servidor está marcado
 en el código con `// TODO: llamar a …`; esta es la lista.
 
 ## Acceso y registro
@@ -28,6 +28,31 @@ servicios, los conteos de las pantallas salen solos.
 | `ui/admin/usuarios/AdminUsuarioDetalleFragment.java` | `UsuariosService.cambiarRol`, `activar`, `desactivar`, `eliminar` |
 | `ui/admin/grupos/AdminGrupoDetalleFragment.java` | `GruposService.activar`, `desactivar`, `eliminar` |
 | `ui/admin/perfil/AdminPerfilFragment.java` | `UsuariosService.miPerfil()` (nombre, correo y foto) |
+
+## Docente
+
+A diferencia del Administrativo, el Docente ya usa la capa `data/`: las pantallas piden los datos a los ViewModels y estos
+a los repositorios (`GruposRepository`, `TareasRepository`, `ChatRepository`, `DashboardRepository`). Basta con
+implementar esas interfaces contra el servidor; las `*Impl` actuales son datos de prueba coherentes entre sí
+(los alumnos de cada grupo salen de Miembros y las entregas de cada tarea salen de esos mismos alumnos).
+
+Cambios en el contrato para el diseño nuevo: `Grupo.totalTareas` y `Grupo.porCalificar`, `Bloque.enCurso`,
+`DashboardResumen.porCalificar` y los arreglos de las gráficas (tareas por tipo, entregas por estado y calificaciones por rango),
+`Entrega.comentario`, `Sala.miembros` y `ChatRepository.getSala(id)`.
+
+Acciones que todavía no tienen método en los repositorios:
+
+| Archivo | Qué conectar |
+|---|---|
+| `ui/docente/grupos/DocenteCrearGrupoFragment.java` | `GruposService.crear(nombre, materia, descripcion)`; el servidor genera el código TC-XXXX |
+| `ui/docente/grupos/DocenteGrupoDetalleFragment.java` | `GruposService.publicarAviso(grupoId, texto)` |
+| `ui/docente/tareas/DocenteCrearBloqueFragment.java` | `TareasService.crearBloque(grupoId, numero, nombre)` |
+| `ui/docente/tareas/DocenteCrearTareaFragment.java` | `TareasService.publicar(grupoId, bloqueId, tipo, titulo, descripcion, fechaLimite, adjuntos)` |
+| `ui/docente/tareas/DocenteCalificarEntregaFragment.java` | `TareasService.archivosDeEntrega` y `TareasService.calificar(tareaId, alumnoId, calificacion, retroalimentacion)` |
+| `ui/docente/chat/DocenteConversacionFragment.java` | `ChatService.enviar(salaId, texto, adjunto)` y mensajes en tiempo real |
+| `ui/docente/grupos/DocenteMiembrosGrupoFragment.java` y `DocenteAlumnoPerfilFragment.java` | `ChatService.abrirPrivado(alumnoId)` para la sala privada |
+| `ui/docente/MainDocenteActivity.java` | Mensajes sin leer para el punto de la barra |
+| `ui/docente/dashboard/DocenteDashboardFragment.java` | Lista de entregas por calificar de todos los grupos (la tarjeta hoy abre Tareas) |
 
 ## Ajustes
 

@@ -51,7 +51,7 @@ public final class ChipsFiltro {
             Chip chip = (Chip) inflater.inflate(layout, grupo, false);
             chip.setId(View.generateViewId());
             chip.setText(opciones[i]);
-            if (iconos != null) chip.setChipIconResource(iconos[i]);
+            if (iconos != null && iconos[i] != 0) chip.setChipIconResource(iconos[i]);
             chip.setOnCheckedChangeListener((c, marcado) -> describir((Chip) c, marcado));
             grupo.addView(chip);
             chip.setChecked(i == seleccionado);

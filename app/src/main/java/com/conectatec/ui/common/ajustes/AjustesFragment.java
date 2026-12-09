@@ -3,6 +3,8 @@ package com.conectatec.ui.common.ajustes;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.LayoutInflater;
@@ -17,9 +19,13 @@ import androidx.navigation.Navigation;
 import com.conectatec.R;
 import com.conectatec.databinding.FragmentAjustesBinding;
 import com.conectatec.databinding.ItemAjusteBinding;
+import com.conectatec.ui.common.Sesion;
 import com.conectatec.ui.common.componentes.Encabezado;
 import com.conectatec.ui.common.componentes.Margenes;
 import com.conectatec.ui.common.componentes.PerfilComun;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -55,19 +61,24 @@ public class AjustesFragment extends Fragment {
         PerfilComun.configurarApariencia(binding.filaTema, binding.filaAnimaciones);
 
         SharedPreferences prefs = requireContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        for (int i = 0; i < TIPOS.length; i++) {
-            String clave = (String) TIPOS[i][0];
+        // El Docente solo recibe Mensajes; el Alumno, los cinco tipos (UX-E2)
+        boolean docente = "DOCENTE".equals(Sesion.manager(requireContext()).getRol());
+        List<Object[]> tipos = new ArrayList<>();
+        for (Object[] tipo : TIPOS) if (!docente || "mensajes".equals(tipo[0])) tipos.add(tipo);
+        for (int i = 0; i < tipos.size(); i++) {
+            Object[] tipo = tipos.get(i);
+            String clave = (String) tipo[0];
             ItemAjusteBinding fila = ItemAjusteBinding.inflate(getLayoutInflater(), binding.contenedorNotificaciones, false);
-            PerfilComun.fila(fila, R.drawable.ic_notifications, getString((int) TIPOS[i][1]), getString((int) TIPOS[i][2]));
+            PerfilComun.fila(fila, R.drawable.ic_notifications, getString((int) tipo[1]), getString((int) tipo[2]));
             fila.interruptor.setVisibility(View.VISIBLE);
             fila.interruptor.setChecked(prefs.getBoolean(clave, true));
-            fila.interruptor.setContentDescription(getString((int) TIPOS[i][1]));
+            fila.interruptor.setContentDescription(getString((int) tipo[1]));
             // TODO: llamar a NotificacionesService.guardarPreferencia(clave, activo); si falla, regresar el interruptor
             //  y mostrar «No se pudo guardar. Intenta de nuevo»
             fila.interruptor.setOnCheckedChangeListener((v, activo) -> prefs.edit().putBoolean(clave, activo).apply());
             fila.filaAjuste.setOnClickListener(v -> fila.interruptor.toggle());
             binding.contenedorNotificaciones.addView(fila.getRoot());
-            if (i < TIPOS.length - 1) {
+            if (i < tipos.size() - 1) {
                 View divisor = new View(requireContext());
                 divisor.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                         getResources().getDimensionPixelSize(R.dimen.borde_tipo_tarea) / 4));
@@ -76,9 +87,14 @@ public class AjustesFragment extends Fragment {
             }
         }
 
-        // «Sonido y vibración» abre los ajustes de notificaciones de Android para la app (UX-E2)
-        binding.btnSonido.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName())));
+        // «Sonido y vibración» abre los ajustes de notificaciones de la app; antes de Android 8 no existen y se abre su ficha
+        binding.btnSonido.setOnClickListener(v -> {
+            String paquete = requireContext().getPackageName();
+            Intent intent = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                    ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, paquete)
+                    : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", paquete, null));
+            startActivity(intent);
+        });
     }
 
     @Override

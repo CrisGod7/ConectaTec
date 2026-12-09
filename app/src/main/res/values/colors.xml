@@ -87,6 +87,12 @@
     <color name="nav_item_active_bg">#EEF1F5</color>
     <color name="nav_item_border_bg">#E5E7EB</color>
 
+    <!-- Insignia con el número de bloque: fondo primario tenue -->
+    <color name="colorInsigniaFondo">#E3EEFB</color>
+
+    <!-- Tarjeta del código QR: blanca con texto oscuro en ambos temas (UX-C5) -->
+    <color name="colorTextoTarjetaQr">#1A1A1A</color>
+
     <!-- Básicos -->
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>

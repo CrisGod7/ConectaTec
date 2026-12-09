@@ -32,6 +32,9 @@
     <color name="colorErrorFondo">#3A2424</color>
     <color name="colorWarningFondo">#3A2E20</color>
 
+    <!-- Insignia con el número de bloque -->
+    <color name="colorInsigniaFondo">#1E3A5F</color>
+
     <!-- Chips de rol delineados (UX-B6) -->
     <color name="colorRolAdmin">#CE93D8</color>
     <color name="colorRolDocente">#90CAF9</color>

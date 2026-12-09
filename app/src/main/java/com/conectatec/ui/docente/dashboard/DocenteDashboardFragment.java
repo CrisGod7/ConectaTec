@@ -1,16 +1,12 @@
 package com.conectatec.ui.docente.dashboard;
 
-import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
@@ -19,13 +15,13 @@ import androidx.navigation.Navigation;
 import com.conectatec.R;
 import com.conectatec.data.model.DashboardResumen;
 import com.conectatec.databinding.FragmentDocenteDashboardBinding;
-import com.conectatec.databinding.ItemIndicadorBinding;
 import com.conectatec.ui.common.Sesion;
 import com.conectatec.ui.common.UiState;
 import com.conectatec.ui.common.componentes.DonaGrafica;
 import com.conectatec.ui.common.componentes.DonaGrafica.Grafica;
 import com.conectatec.ui.common.componentes.DonaGrafica.Segmento;
 import com.conectatec.ui.common.componentes.Encabezado;
+import com.conectatec.ui.common.componentes.Indicadores;
 import com.conectatec.ui.common.componentes.Margenes;
 import com.conectatec.ui.common.componentes.NavegacionInferior;
 
@@ -60,18 +56,9 @@ public class DocenteDashboardFragment extends Fragment {
                 v -> NavegacionInferior.irAPestana(nav, R.id.docentePerfilFragment, null));
         Margenes.sobreNavegacion(binding.scrollInicio);
 
-        // Nueva tarea: tarjeta primaria sin número que abre Crear tarea con selectores de grupo y bloque
-        ItemIndicadorBinding nueva = binding.indNuevaTarea;
-        int blanco = ContextCompat.getColor(requireContext(), R.color.colorOnPrimary);
-        nueva.tarjetaIndicador.setCardBackgroundColor(ContextCompat.getColor(requireContext(), R.color.colorPrimary));
-        nueva.tarjetaIndicador.setStrokeWidth(0);
-        nueva.ivIcono.setImageResource(R.drawable.ic_agregar);
-        nueva.ivIcono.setImageTintList(ColorStateList.valueOf(blanco));
-        nueva.tvNumero.setVisibility(View.GONE);
-        nueva.tvEtiqueta.setText(R.string.doc_ind_nueva_tarea);
-        nueva.tvEtiqueta.setTextColor(blanco);
-        nueva.tarjetaIndicador.setContentDescription(getString(R.string.doc_ind_nueva_tarea));
-        nueva.tarjetaIndicador.setOnClickListener(v -> nav.navigate(R.id.action_dashboard_to_crear_tarea));
+        // Nueva tarea abre Crear tarea con selectores de grupo y bloque
+        Indicadores.primaria(binding.indNuevaTarea, R.drawable.ic_agregar, R.string.doc_ind_nueva_tarea,
+                v -> nav.navigate(R.id.action_dashboard_to_crear_tarea));
 
         DocenteDashboardViewModel viewModel = new ViewModelProvider(this).get(DocenteDashboardViewModel.class);
         viewModel.getState().observe(getViewLifecycleOwner(), estado -> {
@@ -82,12 +69,12 @@ public class DocenteDashboardFragment extends Fragment {
 
     private void mostrar(NavController nav, DashboardResumen r) {
         if (binding == null) return;
-        indicador(binding.indGrupos, R.drawable.ic_school, r.gruposActivos, R.string.doc_ind_grupos,
+        Indicadores.numero(binding.indGrupos, R.drawable.ic_school, r.gruposActivos, R.string.doc_ind_grupos,
                 v -> NavegacionInferior.irAPestana(nav, R.id.docenteGruposFragment, null));
-        indicador(binding.indAlumnos, R.drawable.ic_users, r.alumnosTotales, R.string.doc_ind_alumnos,
+        Indicadores.numero(binding.indAlumnos, R.drawable.ic_users, r.alumnosTotales, R.string.doc_ind_alumnos,
                 v -> NavegacionInferior.irAPestana(nav, R.id.docenteGruposFragment, null));
         // TODO: abrir la lista de entregas sin calificar de todos los grupos cuando exista en el servidor
-        indicador(binding.indPorCalificar, R.drawable.ic_calificar, r.porCalificar, R.string.doc_ind_por_calificar,
+        Indicadores.numero(binding.indPorCalificar, R.drawable.ic_calificar, r.porCalificar, R.string.doc_ind_por_calificar,
                 v -> NavegacionInferior.irAPestana(nav, R.id.docenteTareasFragment, null));
 
         int[] t = r.tareasPorTipo, e = r.entregasPorEstado, c = r.calificacionesPorRango;
@@ -106,15 +93,6 @@ public class DocenteDashboardFragment extends Fragment {
                         new Segmento("60–79", c[1], R.color.colorCalifMedia),
                         new Segmento("80–89", c[2], R.color.colorCalifBuena),
                         new Segmento("90–100", c[3], R.color.colorCalifAlta)))));
-    }
-
-    private void indicador(ItemIndicadorBinding b, @DrawableRes int icono, int numero, @StringRes int etiqueta,
-                           View.OnClickListener alTocar) {
-        b.ivIcono.setImageResource(icono);
-        b.tvNumero.setText(String.valueOf(numero));
-        b.tvEtiqueta.setText(etiqueta);
-        b.tarjetaIndicador.setContentDescription(numero + " " + getString(etiqueta));
-        b.tarjetaIndicador.setOnClickListener(alTocar);
     }
 
     @Override

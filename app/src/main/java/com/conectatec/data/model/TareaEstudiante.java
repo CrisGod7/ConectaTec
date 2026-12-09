@@ -32,6 +32,8 @@ public class TareaEstudiante {
     public final Double calificacion;
     /** null si no calificada. */
     public final String retroalimentacion;
+    // Instrucciones del docente que se muestran en el detalle
+    public String descripcion;
 
     public TareaEstudiante(int id, String titulo, String tipo, String estado,
                            int grupoId, String nombreGrupo, String materia, String docente,

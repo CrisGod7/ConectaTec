@@ -93,6 +93,16 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
                     "¿Tienes apuntes del lunes?",                   "Lun",   0)
     ));
 
+    static {
+        for (Sala s : SALAS) if ("GRUPO".equals(s.tipo)) s.miembros = 18;
+        for (TareaEstudiante t : TAREAS) {
+            t.descripcion = t.tipo.equals(TareaEstudiante.TIPO_EXAMEN)
+                    ? "Examen en el aula sobre los temas del bloque. Trae tu credencial."
+                    : "Crea una app con dos Fragments que compartan datos mediante un ViewModel. "
+                    + "Entrega el proyecto comprimido y una captura.";
+        }
+    }
+
     @Inject
     public EstudianteRepositoryImpl() {}
 

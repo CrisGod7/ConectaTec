@@ -36,7 +36,8 @@ public final class PerfilComun {
         Avatar.aplicar(b.tvAvatar, nombre);
         b.marcoAvatar.setContentDescription(ctx.getString(R.string.cd_foto_de, nombre) + ". "
                 + ctx.getString(R.string.perfil_cambiar_foto));
-        b.marcoAvatar.setOnClickListener(v -> cambiarFoto(ctx));
+        FotoPerfilUi.instalar(f, b.marcoAvatar, b.ivFotoPerfil, b.tvAvatar);
+        FotoPerfilUi.mostrar(ctx, b.ivFotoPerfil, b.tvAvatar);
         b.tvNombre.setText(nombre);
         b.tvCorreo.setText(correo);
         EstilosChip.rol(b.chipRol, rol);
@@ -123,15 +124,6 @@ public final class PerfilComun {
                 ThemePreferenceManager.setReducirAnimaciones(ctx, marcado));
         fila.filaAjuste.setOnClickListener(v -> {
             if (fila.interruptor.isEnabled()) fila.interruptor.toggle();
-        });
-    }
-
-    // Hoja «Cambiar foto» (UX-C2); «Eliminar foto» aparecerá cuando el perfil tenga foto
-    private static void cambiarFoto(Context ctx) {
-        HojaOpciones.mostrar(ctx, ctx.getString(R.string.perfil_cambiar_foto), Arrays.asList(
-                new HojaOpciones.Opcion(R.drawable.ic_camara, ctx.getString(R.string.perfil_tomar_foto)),
-                new HojaOpciones.Opcion(R.drawable.ic_galeria, ctx.getString(R.string.perfil_elegir_galeria))), -1, i -> {
-            // TODO: abrir cámara o galería, recortar 1:1 y llamar a UsuariosService.subirFoto()
         });
     }
 }

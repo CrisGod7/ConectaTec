@@ -56,6 +56,10 @@ public final class Encabezado {
                               @Nullable View.OnClickListener alTocar) {
         Avatar.aplicar(b.tvAvatarEncabezado, nombre);
         b.tvAvatarEncabezado.setVisibility(View.VISIBLE);
-        if (alTocar != null) b.tvAvatarEncabezado.setOnClickListener(alTocar);
+        if (alTocar != null) {
+            b.tvAvatarEncabezado.setOnClickListener(alTocar);
+            b.ivAvatarEncabezado.setOnClickListener(alTocar);
+        }
+        FotoPerfilUi.mostrar(b.getRoot().getContext(), b.ivAvatarEncabezado, b.tvAvatarEncabezado);
     }
 }

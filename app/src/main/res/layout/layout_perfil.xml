@@ -24,6 +24,15 @@
             android:background="@drawable/bg_avatar_perfil"
             tools:text="LR" />
 
+        <ImageView
+            android:id="@+id/ivFotoPerfil"
+            android:layout_width="@dimen/avatar_perfil"
+            android:layout_height="@dimen/avatar_perfil"
+            android:background="@drawable/bg_avatar_perfil"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
         <FrameLayout
             android:layout_width="@dimen/avatar_indicador_camara"
             android:layout_height="@dimen/avatar_indicador_camara"

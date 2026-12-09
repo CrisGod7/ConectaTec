@@ -30,6 +30,7 @@ public final class Sesion {
         SessionManager sessionManager();
         CuentaRepository cuentaRepository();
         com.conectatec.data.network.ApiService apiService();
+        com.conectatec.data.repository.FotoPerfilRepository fotoPerfilRepository();
     }
 
     private Sesion() {}
@@ -40,6 +41,10 @@ public final class Sesion {
 
     public static com.conectatec.data.network.ApiService api(Context ctx) {
         return EntryPointAccessors.fromApplication(ctx.getApplicationContext(), Acceso.class).apiService();
+    }
+
+    public static com.conectatec.data.repository.FotoPerfilRepository fotoPerfil(Context ctx) {
+        return EntryPointAccessors.fromApplication(ctx.getApplicationContext(), Acceso.class).fotoPerfilRepository();
     }
 
     public static CuentaRepository cuentas(Context ctx) {
@@ -84,6 +89,7 @@ public final class Sesion {
         }).start();
         com.conectatec.ui.common.notificaciones.Notificaciones.cancelar(origen);
         com.conectatec.ui.admin.AdminDatos.limpiar();
+        fotoPerfil(origen).olvidar();
         sesion.cerrarSesion();
         Intent intent = new Intent(origen, LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

@@ -63,6 +63,16 @@
         android:visibility="gone"
         app:icon="@drawable/ic_mas_opciones" />
 
+    <ImageView
+        android:id="@+id/ivAvatarEncabezado"
+        android:layout_width="@dimen/avatar_lista"
+        android:layout_height="@dimen/avatar_lista"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bg_avatar_iniciales"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/tvAvatarEncabezado"
         style="@style/Widget.ConectaTec.Avatar"

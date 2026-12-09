@@ -19,9 +19,9 @@ import java.util.List;
  * Comprueba en el teléfono (ML Kit, sin internet ni costo) que la foto tenga un solo rostro,
  * de frente, con tamaño suficiente y ojos abiertos. La foto no sale del dispositivo.
  */
-final class VerificadorRostro {
+public final class VerificadorRostro {
 
-    interface Resultado {
+    public interface Resultado {
         /** 0 si la foto sirve; si no, el texto con el motivo del rechazo. */
         void alTerminar(@StringRes int error);
     }
@@ -32,7 +32,7 @@ final class VerificadorRostro {
 
     private VerificadorRostro() {}
 
-    static void verificar(Context ctx, Uri uri, Resultado resultado) {
+    public static void verificar(Context ctx, Uri uri, Resultado resultado) {
         InputImage imagen;
         try {
             imagen = InputImage.fromFilePath(ctx, uri);

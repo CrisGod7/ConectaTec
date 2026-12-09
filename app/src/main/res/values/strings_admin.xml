@@ -94,6 +94,11 @@
 
     <!-- Perfil común a los tres roles (UX-E1, UX-C2) -->
     <string name="perfil_cambiar_foto">Cambiar foto</string>
+    <string name="perfil_eliminar_foto">Eliminar foto</string>
+    <string name="perfil_foto_subiendo">Subiendo tu foto…</string>
+    <string name="perfil_foto_lista">Foto de perfil actualizada</string>
+    <string name="perfil_foto_quitada">Foto de perfil eliminada</string>
+    <string name="perfil_foto_error">No pudimos guardar la foto. Revisa tu conexión e intenta de nuevo.</string>
     <string name="perfil_tomar_foto">Tomar foto</string>
     <string name="perfil_elegir_galeria">Elegir de galería</string>
 

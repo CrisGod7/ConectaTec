@@ -88,6 +88,9 @@ public interface ApiService {
     @POST("api/archivos") Call<Adjunto> subirArchivo(@Query("nombre") String nombre, @Body RequestBody bytes);
     @Streaming @GET("api/archivos/{id}") Call<ResponseBody> bajarArchivo(@Path("id") int id);
 
+    @GET("api/archivos/foto-perfil") Call<com.conectatec.data.model.FotoPerfil> miFoto();
+    @PUT("api/archivos/foto-perfil") Call<com.conectatec.data.model.FotoPerfil> cambiarMiFoto(@Body Map<String, Object> body);
+    @DELETE("api/archivos/foto-perfil") Call<Void> quitarMiFoto();
     @GET("api/admin/resumen") Call<com.conectatec.ui.admin.AdminDatos.Resumen> resumenAdmin();
     @PATCH("api/usuarios/{id}") Call<Void> cambiarUsuario(@Path("id") int id, @Body Map<String, Object> body);
     @DELETE("api/admin/usuarios/{id}") Call<Void> eliminarUsuario(@Path("id") int id);

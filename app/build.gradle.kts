@@ -112,6 +112,7 @@ dependencies {
 
     // ML Kit — Detección de rostro en la foto de perfil (modelo incluido, funciona sin internet)
     implementation(libs.mlkit.face)
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
 
 
     implementation(libs.lottie)

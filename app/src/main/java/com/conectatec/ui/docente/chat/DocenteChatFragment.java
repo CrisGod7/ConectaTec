@@ -1,5 +1,6 @@
 package com.conectatec.ui.docente.chat;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -74,6 +75,7 @@ public class DocenteChatFragment extends Fragment {
 
         DocenteChatViewModel viewModel = new ViewModelProvider(this).get(DocenteChatViewModel.class);
         viewModel.getState().observe(getViewLifecycleOwner(), s -> {
+            Esqueleto.segun(binding.listaSalas, adaptador, s);
             if (!(s instanceof UiState.Success)) return;
             salas.clear();
             salas.addAll(((UiState.Success<List<Sala>>) s).data);

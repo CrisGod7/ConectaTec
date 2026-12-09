@@ -1,5 +1,6 @@
 package com.conectatec.ui.docente.tareas;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -106,6 +107,7 @@ public class DocenteEntregasFragment extends Fragment {
                     : getString(R.string.adm_grupo_docente, titulo, nombreBloque));
         });
         viewModel.getState().observe(getViewLifecycleOwner(), s -> {
+            Esqueleto.segun(binding.listaEntregas, adaptador, s);
             if (!(s instanceof UiState.Success)) return;
             entregas.clear();
             entregas.addAll(((UiState.Success<List<Entrega>>) s).data);

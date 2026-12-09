@@ -58,7 +58,7 @@ public final class AdminDatos {
             raiz.post(() -> {
                 if (f.getView() == null) return;
                 if (mensaje != null) Avisos.mostrar(f.requireView(), mensaje);
-                else alTerminar.run();
+                alTerminar.run();
             });
         });
     }

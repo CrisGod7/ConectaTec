@@ -1,5 +1,6 @@
 package com.conectatec.ui.docente.dashboard;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -62,6 +63,7 @@ public class DocenteDashboardFragment extends Fragment {
 
         DocenteDashboardViewModel viewModel = new ViewModelProvider(this).get(DocenteDashboardViewModel.class);
         viewModel.getState().observe(getViewLifecycleOwner(), estado -> {
+            Esqueleto.latido(binding.scrollInicio, estado instanceof UiState.Loading);
             if (estado instanceof UiState.Success) mostrar(nav, ((UiState.Success<DashboardResumen>) estado).data);
         });
         viewModel.cargarDatos();

@@ -1,5 +1,6 @@
 package com.conectatec.ui.admin.usuarios;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import com.conectatec.ui.admin.AdminDatos;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -91,7 +92,11 @@ public class AdminUsuariosFragment extends Fragment {
         binding.listaUsuarios.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.listaUsuarios.setAdapter(adaptador);
         if (AdminDatos.cargado) mostrar();
-        AdminDatos.refrescar(this, this::mostrar);
+        if (!AdminDatos.cargado) Esqueleto.mostrar(binding.listaUsuarios, adaptador);
+        AdminDatos.refrescar(this, () -> {
+            Esqueleto.ocultar(binding.listaUsuarios, adaptador);
+            mostrar();
+        });
     }
 
     private void enlazar(ItemPersonaBinding b, Usuario u, int pos, int total) {

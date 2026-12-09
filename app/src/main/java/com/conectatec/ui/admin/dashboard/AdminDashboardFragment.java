@@ -1,5 +1,6 @@
 package com.conectatec.ui.admin.dashboard;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import com.conectatec.ui.admin.AdminDatos;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -60,7 +61,11 @@ public class AdminDashboardFragment extends Fragment {
         Margenes.sobreNavegacion(binding.scrollInicio);
 
         if (AdminDatos.cargado) pintar();
-        AdminDatos.refrescar(this, this::pintar);
+        else Esqueleto.latido(binding.scrollInicio, true);
+        AdminDatos.refrescar(this, () -> {
+            Esqueleto.latido(binding.scrollInicio, false);
+            pintar();
+        });
     }
 
     private void pintar() {

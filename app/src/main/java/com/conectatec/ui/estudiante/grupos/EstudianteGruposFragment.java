@@ -1,5 +1,6 @@
 package com.conectatec.ui.estudiante.grupos;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -66,6 +67,7 @@ public class EstudianteGruposFragment extends Fragment {
 
         EstudianteGruposViewModel viewModel = new ViewModelProvider(requireActivity()).get(EstudianteGruposViewModel.class);
         viewModel.getState().observe(getViewLifecycleOwner(), s -> {
+            Esqueleto.segun(binding.listaGrupos, adaptador, s);
             if (!(s instanceof UiState.Success)) return;
             List<GrupoEstudiante> grupos = ((UiState.Success<List<GrupoEstudiante>>) s).data;
             adaptador.setDatos(grupos);

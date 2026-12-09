@@ -1,5 +1,6 @@
 package com.conectatec.ui.docente.tareas;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -87,6 +88,7 @@ public class DocenteBloquesFragment extends Fragment {
 
         DocenteBloquesViewModel viewModel = new ViewModelProvider(this).get(DocenteBloquesViewModel.class);
         viewModel.getState().observe(getViewLifecycleOwner(), estado -> {
+            Esqueleto.segun(binding.listaBloques, adaptador, estado);
             if (!(estado instanceof UiState.Success)) return;
             bloques.clear();
             bloques.addAll(((UiState.Success<List<Bloque>>) estado).data);

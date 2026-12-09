@@ -1,5 +1,6 @@
 package com.conectatec.ui.estudiante.dashboard;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -64,6 +65,7 @@ public class EstudianteDashboardFragment extends Fragment {
 
         EstudianteDashboardViewModel viewModel = new ViewModelProvider(this).get(EstudianteDashboardViewModel.class);
         viewModel.getState().observe(getViewLifecycleOwner(), s -> {
+            Esqueleto.latido(binding.scrollInicio, s instanceof UiState.Loading);
             if (s instanceof UiState.Success) mostrar(nav, ((UiState.Success<ResumenEstudiante>) s).data);
         });
         viewModel.cargarDatos();

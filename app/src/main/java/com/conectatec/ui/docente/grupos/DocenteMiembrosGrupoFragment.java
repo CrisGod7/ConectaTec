@@ -1,5 +1,6 @@
 package com.conectatec.ui.docente.grupos;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -102,6 +103,7 @@ public class DocenteMiembrosGrupoFragment extends Fragment {
 
         DocenteMiembrosViewModel viewModel = new ViewModelProvider(this).get(DocenteMiembrosViewModel.class);
         viewModel.getState().observe(getViewLifecycleOwner(), estado -> {
+            Esqueleto.segun(binding.listaMiembros, adaptador, estado);
             if (!(estado instanceof UiState.Success)) return;
             miembros.clear();
             miembros.addAll(((UiState.Success<List<Miembro>>) estado).data);

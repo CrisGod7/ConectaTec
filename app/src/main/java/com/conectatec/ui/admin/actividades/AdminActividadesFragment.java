@@ -1,5 +1,6 @@
 package com.conectatec.ui.admin.actividades;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import com.conectatec.ui.admin.AdminDatos;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -80,7 +81,11 @@ public class AdminActividadesFragment extends Fragment {
         binding.listaActividades.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.listaActividades.setAdapter(adaptador);
         if (AdminDatos.cargado) mostrar();
-        AdminDatos.refrescar(this, this::mostrar);
+        if (!AdminDatos.cargado) Esqueleto.mostrar(binding.listaActividades, adaptador);
+        AdminDatos.refrescar(this, () -> {
+            Esqueleto.ocultar(binding.listaActividades, adaptador);
+            mostrar();
+        });
     }
 
     // «Venció el» para las tareas cerradas y «Vence el» para las que siguen abiertas

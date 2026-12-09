@@ -1,5 +1,6 @@
 package com.conectatec.ui.docente.tareas;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -75,6 +76,7 @@ public class DocentePorCalificarFragment extends Fragment {
 
         CargaViewModel<List<EntregaPendiente>> vm = new ViewModelProvider(this).get(CargaViewModel.class);
         vm.getEstado().observe(getViewLifecycleOwner(), s -> {
+            Esqueleto.segun(binding.listaPorCalificar, adaptador, s);
             if (!(s instanceof UiState.Success) || binding == null) return;
             List<EntregaPendiente> lista = ((UiState.Success<List<EntregaPendiente>>) s).data;
             adaptador.setDatos(lista);

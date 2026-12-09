@@ -110,6 +110,9 @@ dependencies {
     // ML Kit — Escaneo QR
     implementation(libs.mlkit.barcode)
 
+    // ML Kit — Detección de rostro en la foto de perfil (modelo incluido, funciona sin internet)
+    implementation(libs.mlkit.face)
+
 
     implementation(libs.lottie)
 

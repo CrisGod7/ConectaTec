@@ -90,6 +90,7 @@ camera-lifecycle         = { group = "androidx.camera",               name = "ca
 camera-view              = { group = "androidx.camera",               name = "camera-view",                  version.ref = "camera" }
 
 # ML Kit (escaneo de QR)
+mlkit-face               = { group = "com.google.mlkit",              name = "face-detection",               version = "16.1.7" }
 mlkit-barcode            = { group = "com.google.mlkit",              name = "barcode-scanning",             version.ref = "mlkit" }
 
 # Testing

@@ -130,8 +130,27 @@ public class RegistroFotoFragment extends Fragment {
             return;
         }
         // TODO: recortar 1:1, redimensionar a 512 × 512 y comprimir en JPEG 85 antes de subirla
-        viewModel.setFotoUri(uri);
-        mostrarFoto(uri);
+        verificarRostro(uri);
+    }
+
+    // Detección de rostro en el teléfono; mientras revisa no se puede continuar
+    private void verificarRostro(Uri uri) {
+        binding.btnContinuar.setEnabled(false);
+        binding.btnTomarFoto.setEnabled(false);
+        binding.btnGaleria.setEnabled(false);
+        Avisos.mostrar(binding.getRoot(), getString(R.string.aut_foto_revisando));
+        VerificadorRostro.verificar(requireContext(), uri, error -> {
+            if (binding == null) return;
+            binding.btnTomarFoto.setEnabled(true);
+            binding.btnGaleria.setEnabled(true);
+            if (error != 0) {
+                binding.btnContinuar.setEnabled(viewModel.getFotoUri() != null);
+                Avisos.mostrar(binding.getRoot(), getString(error));
+                return;
+            }
+            viewModel.setFotoUri(uri);
+            mostrarFoto(uri);
+        });
     }
 
     private static long peso(ContentResolver cr, Uri uri) {

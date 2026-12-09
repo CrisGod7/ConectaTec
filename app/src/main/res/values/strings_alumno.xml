@@ -30,7 +30,6 @@
     <string name="est_ayuda_codigo">Formato TC-XXXX, en mayúsculas</string>
     <string name="est_unirme">Unirme</string>
     <string name="est_codigo_invalido">Código no válido</string>
-    <string name="est_te_uniste">Te uniste a %1$s</string>
     <string name="est_te_uniste_grupo">Te uniste al grupo</string>
     <string name="est_apunta_qr">Apunta al código QR del grupo</string>
     <string name="est_deteccion_automatica">La detección es automática</string>
@@ -50,7 +49,6 @@
     <string name="est_archivos_tarea">Archivos de la tarea</string>
     <string name="est_entregar_tarea">Entregar tarea</string>
     <string name="est_calificacion">Calificación</string>
-    <string name="est_retroalimentacion">Retroalimentación</string>
     <string name="est_n_de_100">%1$s/100</string>
     <string name="est_tu_respuesta">Tu respuesta</string>
     <string name="est_archivos_n">Archivos (%1$d de %2$d)</string>

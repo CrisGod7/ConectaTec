@@ -22,7 +22,6 @@
     <string name="aut_desactivada_texto">Tu cuenta está desactivada. Contacta al administrador.</string>
     <string name="aut_entendido">Entendido</string>
     <string name="aut_error_servidor">Error del servidor, intenta más tarde</string>
-    <string name="aut_mostrar_contrasena">Mostrar contraseña</string>
 
     <!-- Pasos del registro -->
     <string name="aut_registro">Registro</string>
@@ -75,8 +74,6 @@
     <string name="aut_fallido_titulo">No pudimos verificar tu foto</string>
     <string name="aut_fallido_texto">Tus datos se guardaron; solo falta una foto válida.</string>
     <string name="aut_motivo_sin_rostro">No se detectó un rostro</string>
-    <string name="aut_motivo_varias">Se detectó más de una persona</string>
-    <string name="aut_motivo_borrosa">La foto está muy oscura o borrosa</string>
     <string name="aut_motivo_ayuda">Elige una foto donde se vea tu rostro de frente y con buena luz.</string>
     <string name="aut_intentar_de_nuevo">Intentar de nuevo</string>
     <string name="aut_volver_login">Volver al inicio de sesión</string>

@@ -18,7 +18,7 @@ Sistema de diseño de la propuesta de mejora de pantallas (dic-2026), basado en 
 - Medidas en `values/dimens.xml` (`margen_pantalla` 16dp, `relleno_tarjeta`, `alto_boton`, etc.).
 - Texto con `textAppearance` de `values/estilos.xml`: `TituloPrincipal` 22sp, `TituloInterno` 20sp,
   `TituloSeccion` 16sp, `Cuerpo` 14sp, `Secundario` 12sp, `EtiquetaSeccion` (MAYÚSCULAS), `Indicador` 28sp, `Codigo` monoespaciada.
-- Los `colorChip*`, `colorDash*`, `colorMensaje*` son heredados: no usarlos en pantallas nuevas.
+- Textos en `strings_comunes.xml` o en el archivo del módulo (`strings_acceso`, `strings_admin`, `strings_docente`, `strings_alumno`).
 
 ### 2. Componentes compartidos (no duplicar)
 | Necesitas | Usa | Se configura con (`ui/common/componentes`) |
@@ -32,7 +32,7 @@ Sistema de diseño de la propuesta de mejora de pantallas (dic-2026), basado en 
 | Fila de chat | `item_sala_chat` | — |
 | Fila de ajustes 56 dp | `item_ajuste` | — |
 | Archivo adjunto 56 dp | `item_archivo` | — |
-| Tarjeta de indicador 96 dp | `item_indicador` | — |
+| Tarjeta de indicador 96 dp (Inicio) | `item_indicador` | `Indicadores.numero(...)` / `Indicadores.primaria(...)` |
 | Estado vacío / error | `layout_empty_state` | `EstadoVacio.mostrar(...)`, `errorRed`, `sinResultados` |
 | Fila etiqueta–valor en tarjeta | `item_dato` | `FilasDatos.agregar(...)` |
 | Cifra pequeña / con etiqueta | `item_mini_dato`, `item_cifra` | — |
@@ -47,6 +47,8 @@ Sistema de diseño de la propuesta de mejora de pantallas (dic-2026), basado en 
 | Fila de sala de chat | `item_sala_chat` | `FilaSala.enlazar(...)` |
 | Mensajes y barra para escribir | `item_burbuja`, `layout_barra_mensaje` | `ListaMensajes` |
 | Copiar código | — | `Portapapeles.copiar(...)` |
+| Marco del escáner QR | `MarcoEscaneo` (vista propia) | — |
+| Insets borde a borde | — | `Margenes.contenedorPantallas`, `sobreNavegacion`, `pantallaCompleta`, `bajoBarraEstado` |
 | Hoja inferior | — | `HojaOpciones.mostrar(...)` |
 | Confirmaciones | — | `Dialogos.confirmar(...)`, `descartarCambios`, `cerrarSesion` |
 | Snackbar | — | `Avisos.mostrar(...)` (se ancla sobre la barra) |
@@ -84,7 +86,8 @@ Sistema de diseño de la propuesta de mejora de pantallas (dic-2026), basado en 
 
 ### 9. Íconos (UX-C4)
 - Solo los `ic_*` del catálogo (delineados, trazo 2). Se regeneran con
-  `Documents\ConectaTec-mejoras\iconos\generar_iconos.py`. Ícono tocable: área mínima de 48 dp y `contentDescription`;
+  `Documents\ConectaTec-mejoras\iconos\generar_iconos.py` (fuera del repo; si no lo tienes, copia uno existente:
+  vector delineado de trazo 2 con colores por referencia). Ícono tocable: área mínima de 48 dp y `contentDescription`;
   decorativo: `importantForAccessibility="no"`.
 
 ### 10. Animaciones
@@ -93,7 +96,7 @@ Sistema de diseño de la propuesta de mejora de pantallas (dic-2026), basado en 
 ### 11. Ids únicos frente a los `<include>`
 - Un id de la pantalla no puede repetirse dentro de un layout que incluye (p. ej. `tvAvatar` junto a
   `layout_encabezado`): ViewBinding toma el primero que encuentra y la pantalla falla sin error de compilación.
-  Revisar con `py Documents\ConectaTec-mejoras\revisar_ids.py app\src\main\res\layout`.
+  Revisar con `py tools/revisar_ids.py app/src/main/res/layout`.
 
 ## Checklist antes de cerrar un archivo
 - [ ] `revisar_ids.py` → «Sin choques»
@@ -101,4 +104,5 @@ Sistema de diseño de la propuesta de mejora de pantallas (dic-2026), basado en 
 - [ ] Encabezado vía `layout_encabezado`, sin «ConectaTec» ni `paddingTop="48dp"`
 - [ ] Chips de estado/rol con `Widget.ConectaTec.ChipEstado` / `ChipRol`
 - [ ] Estado vacío vía `layout_empty_state` si hay lista
-- [ ] Textos en `strings.xml` / `strings_comunes.xml`, ninguno menor a 12sp
+- [ ] Textos en `strings_comunes.xml` o el `strings_*` del módulo, ninguno menor a 12sp
+- [ ] Revisado en modo claro y oscuro

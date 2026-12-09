@@ -77,9 +77,6 @@
             android:name=".ui.auth.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.dashboard.DashboardActivity"
-            android:exported="false" />
 
         <!-- Comparte con la cámara el archivo donde se guarda la foto de perfil (UX-C1) -->
         <provider

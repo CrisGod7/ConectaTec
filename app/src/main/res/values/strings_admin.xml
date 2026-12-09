@@ -19,7 +19,6 @@
     <!-- ADM-02 / ADM-03 Usuarios -->
     <string name="adm_usuarios_resumen">%1$d usuarios · %2$d pendientes</string>
     <string name="adm_pestana_todos">Todos</string>
-    <string name="adm_pestana_pendientes">Pendientes</string>
     <string name="adm_pestana_pendientes_n">Pendientes  %1$d</string>
     <string name="adm_filtro_todos">Todos</string>
     <string name="adm_registrado_el">Registrado el %1$s</string>
@@ -97,6 +96,5 @@
     <string name="perfil_cambiar_foto">Cambiar foto</string>
     <string name="perfil_tomar_foto">Tomar foto</string>
     <string name="perfil_elegir_galeria">Elegir de galería</string>
-    <string name="perfil_eliminar_foto">Eliminar foto</string>
 
 </resources>

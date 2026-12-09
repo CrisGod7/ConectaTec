@@ -14,7 +14,6 @@
     <!-- DOC-02 / DOC-03 Grupos -->
     <string name="doc_grupos_resumen">%1$d grupos activos</string>
     <string name="doc_buscar_grupos">Buscar por grupo o materia</string>
-    <string name="doc_codigo_n">Código %1$s</string>
     <string name="doc_nuevo_grupo">Nuevo grupo</string>
     <string name="doc_vista_previa">Vista previa</string>
     <string name="doc_campo_nombre_grupo">Nombre del grupo</string>
@@ -96,7 +95,6 @@
     <string name="doc_adjuntar">Adjuntar</string>
     <string name="doc_previa_titulo">Título de la tarea</string>
     <string name="doc_previa_fecha">Sin fecha límite</string>
-    <string name="doc_fecha_hora">%1$s · %2$s</string>
     <string name="doc_error_titulo">Escribe el título de la tarea</string>
     <string name="doc_error_fecha">Elige una fecha y hora posteriores a la actual</string>
     <string name="doc_error_grupo">Elige el grupo y el bloque</string>

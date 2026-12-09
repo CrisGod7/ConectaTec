@@ -35,6 +35,7 @@
     <string name="est_apunta_qr">Apunta al código QR del grupo</string>
     <string name="est_deteccion_automatica">La detección es automática</string>
     <string name="est_escribir_codigo">Escribir código</string>
+    <string name="est_permiso_camara_texto">Para escanear el código QR, permite el acceso a la cámara en Ajustes.</string>
     <string name="est_camara_error">No se pudo iniciar la cámara</string>
 
     <!-- EST-06 a EST-08 Tareas -->

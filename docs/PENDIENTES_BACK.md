@@ -1,7 +1,6 @@
 # Pendientes del back (rama `mejora-pantallas`)
 
-El front de la propuesta de mejora de pantallas ya está hecho para **Acceso y registro (AUT)**, **Administrativo (ADM)**, **Docente (DOC)** y **Ajustes (COM-01)**.
-Alumno sigue con el diseño anterior. Cada punto donde hay que conectar el servidor está marcado
+El front de la propuesta de mejora de pantallas ya está hecho para las 49 pantallas: **Acceso y registro (AUT)**, **Administrativo (ADM)**, **Docente (DOC)**, **Alumno (EST)** y **Ajustes (COM-01)**. Cada punto donde hay que conectar el servidor está marcado
 en el código con `// TODO: llamar a …`; esta es la lista.
 
 ## Acceso y registro
@@ -53,6 +52,18 @@ Acciones que todavía no tienen método en los repositorios:
 | `ui/docente/grupos/DocenteMiembrosGrupoFragment.java` y `DocenteAlumnoPerfilFragment.java` | `ChatService.abrirPrivado(alumnoId)` para la sala privada |
 | `ui/docente/MainDocenteActivity.java` | Mensajes sin leer para el punto de la barra |
 | `ui/docente/dashboard/DocenteDashboardFragment.java` | Lista de entregas por calificar de todos los grupos (la tarjeta hoy abre Tareas) |
+
+## Alumno
+
+Como el Docente, usa la capa `data/`: todo pasa por `EstudianteRepository`; basta con implementarlo contra el servidor.
+Cambios en el contrato: `TareaEstudiante.descripcion` y `Sala.miembros` en las salas de grupo.
+
+| Archivo | Qué conectar |
+|---|---|
+| `ui/estudiante/tareas/EstudianteEntregarTareaFragment.java` | Enviar los archivos de la entrega (hoy `entregarTarea` solo recibe el texto) |
+| `ui/estudiante/tareas/EstudianteTareaDetalleFragment.java` | Hora límite real y archivos que adjuntó el docente |
+| `ui/estudiante/grupos/EstudianteUnirseGrupoFragment.java` y `EstudianteEscanearQrFragment.java` | Distinguir «Este grupo ya no admite alumnos» y «Ya perteneces a este grupo» al unirse |
+| `ui/estudiante/chat/EstudianteConversacionFragment.java` | `ChatService.enviar` y mensajes en tiempo real |
 
 ## Ajustes
 

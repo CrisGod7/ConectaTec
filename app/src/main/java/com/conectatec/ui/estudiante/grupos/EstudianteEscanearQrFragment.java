@@ -135,7 +135,7 @@ public class EstudianteEscanearQrFragment extends Fragment {
     private void permisoNegado() {
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.aut_permiso_camara_titulo)
-                .setMessage(R.string.aut_permiso_camara_texto)
+                .setMessage(R.string.est_permiso_camara_texto)
                 .setNegativeButton(R.string.aut_ahora_no, null)
                 .setPositiveButton(R.string.aut_abrir_ajustes, (d, w) -> startActivity(
                         new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,

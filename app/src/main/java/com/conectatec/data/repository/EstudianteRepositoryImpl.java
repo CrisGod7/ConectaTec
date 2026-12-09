@@ -182,7 +182,16 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     @Override
     public void entregarTarea(int tareaId, String respuestaTexto) throws Exception {
         Thread.sleep(500);
-        // Dummy: no persistimos nada, solo simulamos latencia
+        // Datos de prueba: la tarea pasa a Entregada para que las listas lo reflejen
+        for (int i = 0; i < TAREAS.size(); i++) {
+            TareaEstudiante t = TAREAS.get(i);
+            if (t.id != tareaId) continue;
+            TareaEstudiante entregada = new TareaEstudiante(t.id, t.titulo, t.tipo, TareaEstudiante.EST_ENTREGADA,
+                    t.grupoId, t.nombreGrupo, t.materia, t.docente, t.bloqueId, t.nombreBloque, t.fechaVence,
+                    t.calificacion, t.retroalimentacion);
+            entregada.descripcion = t.descripcion;
+            TAREAS.set(i, entregada);
+        }
     }
 
     @Override

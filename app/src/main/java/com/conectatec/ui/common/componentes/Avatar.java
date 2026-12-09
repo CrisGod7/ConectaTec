@@ -16,7 +16,8 @@ public final class Avatar {
     // Nombre y primer apellido: "Luis Miguel Ramírez" → LR, "Ian Jeffrey González Rosas" → IG
     public static String iniciales(String nombre) {
         if (nombre == null) return "";
-        String[] partes = nombre.trim().split("\\s+");
+        // Los títulos como «Prof.» o «Ing.» no cuentan como nombre
+        String[] partes = nombre.trim().replaceAll("^(\\p{L}+\\.\\s+)+", "").split("\\s+");
         if (partes.length == 0 || partes[0].isEmpty()) return "";
         String primera = partes[0].substring(0, 1);
         if (partes.length == 1) return primera.toUpperCase(Locale.ROOT);
